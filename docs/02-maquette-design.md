@@ -303,4 +303,4 @@ Ligne 186, l'animation dure `5s`. Mets `1.5s`. Pour voir le résultat sur ordina
 
 ---
 
-⬅️ Précédent : [Phase 1, données et logique](01-donnees-et-logique.md) · ➡️ Suite : Phase 3, recherche et fiche Pokémon (à venir)
+⬅️ Précédent : [Phase 1, données et logique](01-donnees-et-logique.md) · ➡️ Suite : [Phase 3a, l'interface React](03a-interface-react.md)

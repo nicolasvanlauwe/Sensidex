@@ -1,0 +1,52 @@
+/*
+  Le nuancier du site : toutes les couleurs et polices sont ici.
+  Pour changer une couleur partout, on la change à un seul endroit.
+*/
+:root {
+  --bg: #eceef3;            /* fond de la page */
+  --bg-2: #e2e5ec;          /* bas du dégradé de fond */
+  --surface: rgba(255, 255, 255, 0.78);   /* panneaux semi-transparents */
+  --surface-solid: #ffffff; /* panneaux opaques */
+  --fg: #151821;            /* texte principal */
+  --muted: #5b6172;         /* texte secondaire */
+  --line: rgba(21, 24, 33, 0.10);         /* bordures fines */
+  --field: rgba(255, 255, 255, 0.85);     /* fond des champs et onglets */
+  --accent: #5b6ee1;        /* couleur par défaut quand aucun Pokémon n'est affiché */
+  --glow-strength: 0.42;    /* intensité du halo coloré */
+
+  /* Couleurs des multiplicateurs : rouge = danger, vert = protégé, gris = immunisé */
+  --x4: #c92f45;
+  --x2: #df6a2e;
+  --x05: #2f8f5f;
+  --x025: #1f6e49;
+  --x0: #5f6676;
+
+  --shadow: 0 30px 60px -20px rgba(30, 20, 10, 0.35), 0 10px 20px -10px rgba(30, 20, 10, 0.25);
+  --font: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  color-scheme: light;
+}
+
+/* Mode sombre : on ne change que les couleurs, tout le reste suit automatiquement. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f14;
+    --bg-2: #141720;
+    --surface: rgba(22, 25, 34, 0.78);
+    --surface-solid: #161922;
+    --fg: #eef0f5;
+    --muted: #9aa1b2;
+    --line: rgba(255, 255, 255, 0.08);
+    --field: rgba(255, 255, 255, 0.06);
+    --accent: #8090ff;
+    --glow-strength: 0.55;
+    --x4: #ff5a6e;
+    --x2: #ff9354;
+    --x05: #4cc68a;
+    --x025: #35a874;
+    --x0: #8b93a5;
+    --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}

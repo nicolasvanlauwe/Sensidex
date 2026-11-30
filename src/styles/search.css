@@ -1,0 +1,85 @@
+/* La barre de recherche et sa liste de suggestions. */
+
+.search { flex: 1; min-width: 0; position: relative; }
+
+.search input {
+  width: 100%;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px; /* 16 px minimum : sinon l'iPhone zoome tout seul sur le champ */
+  padding: 0 16px 0 40px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 21px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  /* La liste prend toute la largeur de l'en-tête, même si le champ est plus étroit */
+  right: 0;
+  width: min(calc(100vw - 32px), 428px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  max-height: min(60vh, 440px);
+  overflow-y: auto;
+}
+
+.suggestion {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.suggestion[aria-selected="true"] { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+
+.suggestion-sprite {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated; /* les petits sprites restent nets au lieu d'être flous */
+}
+.img-missing { display: block; }
+
+.suggestion-name {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.suggestion-name small {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.suggestion-types { display: flex; gap: 4px; }

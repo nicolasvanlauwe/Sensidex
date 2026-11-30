@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { cardForGroup, groupIndexForCard, type Card } from "../cards";
+import { formGroups } from "../forms";
+
+describe("ranger les cartes dans le bon onglet", () => {
+  const dracaufeu = formGroups(6); // 0 = Dracaufeu (+ Méga Y), 1 = Méga X
+
+  it("Dracaufeu", () => {
+    expect(groupIndexForCard("Dracaufeu ex", dracaufeu)).toBe(0);
+    expect(groupIndexForCard("Dracaufeu VMAX", dracaufeu)).toBe(0);
+    expect(groupIndexForCard("Dracaufeu de Blaine", dracaufeu)).toBe(0);
+    expect(groupIndexForCard("Méga-Dracaufeu X-ex", dracaufeu)).toBe(1);
+    expect(groupIndexForCard("Méga-Dracaufeu Y-ex", dracaufeu)).toBe(0); // mêmes types que la base
+  });
+
+  it("Goupix : les deux sortes d'apostrophes", () => {
+    const goupix = formGroups(37);
+    expect(groupIndexForCard("Goupix", goupix)).toBe(0);
+    expect(groupIndexForCard("Goupix d’Alola", goupix)).toBe(1);
+    expect(groupIndexForCard("Goupix d'Alola VSTAR", goupix)).toBe(1);
+  });
+
+  it("Motisma : chaque appareil dans son onglet", () => {
+    const motisma = formGroups(479);
+    const lavage = motisma.findIndex((g) => g.members[0].slug === "rotom-wash");
+    expect(groupIndexForCard("Motisma Lavage", motisma)).toBe(lavage);
+    expect(groupIndexForCard("Motisma Lavage Niv. 46", motisma)).toBe(lavage);
+    expect(groupIndexForCard("Motisma-ex", motisma)).toBe(0);
+  });
+
+  it("écarte une forme qu'on ne sait pas placer", () => {
+    // Nos données disent « Tauros de Paldéa Race Combative », la carte dit juste « Tauros de Paldea ».
+    expect(groupIndexForCard("Tauros de Paldea", formGroups(128))).toBe(-1);
+  });
+
+  it("« Méga » doit être un mot entier", () => {
+    expect(groupIndexForCard("Méganium", formGroups(154))).toBe(0);
+  });
+});
+
+describe("la carte d'un onglet", () => {
+  const cards: Card[] = [
+    { id: "a", name: "Dracaufeu ex", image: "img-a" },
+    { id: "b", name: "Méga-Dracaufeu X-ex", image: "img-b" },
+    { id: "c", name: "Dracaufeu VMAX", image: "img-c" },
+  ];
+
+  it("prend la première carte qui correspond à l'onglet", () => {
+    expect(cardForGroup(cards, formGroups(6), 0)?.id).toBe("a");
+    expect(cardForGroup(cards, formGroups(6), 1)?.id).toBe("b");
+  });
+
+  it("renvoie null quand aucune carte ne correspond", () => {
+    expect(cardForGroup(cards.slice(0, 1), formGroups(6), 1)).toBeNull();
+  });
+});

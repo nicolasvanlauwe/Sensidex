@@ -32,6 +32,9 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **API** | Un service qui fournit des données à d'autres programmes. PokéAPI fournit des données Pokémon, TCGdex les cartes. |
 | **CSV** | Un fichier tableau en texte : une ligne par élément, des colonnes séparées par des virgules. |
 | **JSON** | Un format texte pour stocker des données structurées : `{ "nom": "Pikachu", "types": ["electric"] }`. |
+| **Requête** | Une demande envoyée à un serveur sur Internet (`fetch`), qui renvoie une réponse. |
+| **Cache** | Une copie gardée en mémoire pour ne pas redemander la même chose (ex : les cartes déjà téléchargées). |
+| **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Slug** | Un identifiant lisible, sans espace ni accent : `charizard-mega-x`. Pratique dans les adresses web. |
 | **Normaliser** | Mettre un texte sous une forme standard pour comparer facilement (minuscules, sans accents). |
 | **Distance d'édition** | Le nombre minimum de corrections pour passer d'un mot à un autre. Sert à tolérer les fautes de frappe. |
@@ -54,6 +57,24 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **WebP / JPEG** | Deux formats d'image. WebP est plus léger, mais les vieux appareils ne savent pas l'afficher. |
 | **Mobile d'abord** | On conçoit d'abord pour le téléphone, puis on adapte pour les grands écrans. |
 
+## React
+
+| Mot | Explication |
+|---|---|
+| **JSX** | Le code qui ressemble à du HTML au milieu du TypeScript : `<TypeChip type="fire" />`. Fichiers `.tsx`. |
+| **Props** | Ce qu'on donne à un composant, comme les paramètres d'une fonction : `type="fire"`. |
+| **État (state)** | La mémoire d'un composant (le texte tapé, le Pokémon choisi). Quand il change, React redessine. |
+| **`useState`** | Crée un état : `const [valeur, setValeur] = useState(départ)`. |
+| **`useMemo`** | Garde un calcul en mémoire et ne le refait que si ses ingrédients changent. |
+| **`key`** | Un identifiant unique donné à chaque élément d'une liste, pour que React s'y retrouve. Changer la `key` recrée le composant de zéro. |
+| **Événement** | Une action de l'utilisateur : clic (`onClick`), frappe (`onChange`), touche (`onKeyDown`)… |
+| **Focus** | L'élément « actif » de la page, celui qui reçoit le clavier. `blur()` retire le focus. |
+| **Serveur de développement** | Ce que lance `npm run dev` : le site tourne sur ton PC et se recharge à chaque modification. |
+| **`useEffect`** | Fait quelque chose **après** l'affichage (lancer une requête…). Se relance quand ses « dépendances » changent. |
+| **Hook** | Une fonction React qui commence par `use` (`useState`, `useEffect`, ou une maison comme `useCards`). |
+| **Remonter l'état** | Ranger une mémoire dans le parent commun de deux composants qui en ont besoin. |
+| **Accessibilité** | Rendre le site utilisable par tout le monde, y compris avec un lecteur d'écran ou au clavier. |
+
 ## Syntaxe TypeScript / JavaScript rencontrée
 
 | Code | Signification |
@@ -72,4 +93,9 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `export` | Rend une fonction ou une valeur utilisable dans **d'autres fichiers**. |
 | `import { x } from "./fichier"` | **Récupère** `x` depuis un autre fichier. |
 | `interface Pokemon { ... }` | Décrit la **forme** d'un objet pour TypeScript. |
+| `condition ? a : b` | « Si la condition est vraie, `a`, sinon `b` ». |
+| `[a, b] = liste` | Range le 1er élément dans `a` et le 2e dans `b`. |
+| `async` / `await` | Une fonction `async` peut **attendre** (`await`) une réponse, par exemple d'Internet. |
+| `promesse.then(f)` | « Quand la réponse arrive, exécute `f` ». |
+| `try { … } catch { … }` | « Essaie ce bloc ; s'il plante, fais plutôt ça ». |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |

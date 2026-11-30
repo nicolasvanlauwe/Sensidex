@@ -1,0 +1,189 @@
+/* La fiche Pokémon : identité, pastilles de type, onglets, illustration, panneau des faiblesses. */
+
+/* --- Identité --- */
+.identity {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.identity h1 {
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.dex {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.types { display: flex; gap: 6px; }
+
+/* --- Pastilles de type --- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.chip-sm { height: 20px; padding: 0 7px; font-size: 0.66rem; }
+.chip-lg { height: 30px; padding: 0 13px; font-size: 0.85rem; }
+
+/* --- Onglets des formes --- */
+.forms { display: flex; flex-direction: column; gap: 8px; margin-top: -4px; }
+.forms-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-x: auto;          /* beaucoup d'onglets (Motisma) ? On fait défiler. */
+  scrollbar-width: none;
+}
+.forms-tabs::-webkit-scrollbar { display: none; }
+.forms-tabs button {
+  flex: 1 0 auto;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.forms-tabs button[aria-selected="true"] {
+  background: var(--surface-solid);
+  color: var(--fg);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.18);
+}
+.forms-tabs button:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
+.forms-note { margin: 0; padding-inline: 6px; font-size: 0.8rem; color: var(--muted); }
+
+/* --- Illustration (quand aucune carte n'est disponible) --- */
+.stage {
+  display: grid;
+  /* minmax(0, 1fr) : la colonne ne doit jamais s'élargir pour contenir tout le carrousel,
+     sinon les cartes partent hors de l'écran (bug corrigé en phase 3b) */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  margin-top: -12px; /* l'illustration a déjà des marges transparentes */
+}
+.artwork {
+  display: block;
+  width: min(68vw, 280px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.22));
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* --- Panneau des faiblesses : une marge négative le fait remonter sur l'illustration --- */
+.panel {
+  position: relative;
+  z-index: 2;
+  padding: 14px 16px 18px;
+  border-radius: 24px;
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow: 0 -12px 40px -18px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(90deg, var(--glow), var(--glow-2));
+}
+
+/* Sur l'illustration, on remonte de 30 % de sa largeur */
+.panel.over-art { margin-top: calc(-1 * min(68vw, 280px) * 0.3); }
+@media (min-width: 720px) {
+  .panel.over-art { margin-top: calc(-300px * 0.3); }
+}
+
+.section-label {
+  margin: 4px 0 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rows { display: flex; flex-direction: column; gap: 12px; }
+.row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.mult {
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--m);
+  background: color-mix(in srgb, var(--m) 14%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.row-body { min-width: 0; }
+.row-title {
+  margin-bottom: 6px;
+  padding-top: 1px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.row-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+details.neutral { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+details.neutral summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+details.neutral summary::-webkit-details-marker { display: none; }
+details.neutral summary::after { content: "+"; font-family: var(--mono); font-size: 1rem; }
+details.neutral[open] summary::after { content: "−"; }
+details.neutral .row-chips { margin-top: 10px; }
+
+@media (min-width: 720px) {
+  .artwork { width: 300px; }
+}
