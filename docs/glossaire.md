@@ -21,6 +21,7 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Vite** | L'outil qui lance le site en local et le prépare pour la mise en ligne. |
 | **Build** | La transformation du code en fichiers optimisés prêts à mettre en ligne. |
 | **Test automatique** | Un petit programme qui vérifie que le code fait ce qu'on attend. |
+| **Branche** | Une version parallèle du projet dans Git. `main` est la branche principale, celle du vrai site. |
 | **Git** | Le logiciel qui garde l'historique du projet. |
 | **Commit** | Une "photo" du projet enregistrée dans Git, à laquelle on peut revenir. |
 | **Responsive** | Un site qui s'adapte à toutes les tailles d'écran (téléphone, tablette, ordinateur). |
@@ -39,6 +40,15 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **`robots.txt`** | Un fichier qui dit aux moteurs de recherche ce qu'ils ont le droit de visiter. |
 | **Preconnect** | Prévenir le navigateur qu'on contactera un serveur, pour qu'il prépare la connexion en avance. |
 | **Lighthouse** | L'outil de Google (dans Chrome, F12) qui note la vitesse, l'accessibilité et le référencement d'une page. |
+| **Hébergeur** | Une entreprise dont les ordinateurs, allumés en permanence, envoient les fichiers du site aux visiteurs (Vercel). |
+| **Déployer / mise en ligne** | Publier une nouvelle version du site chez l'hébergeur. |
+| **Déploiement continu** | Chaque `git push` met le site en ligne automatiquement, après les tests. |
+| **Logs (journal)** | Le compte rendu d'une commande, ligne par ligne : là où l'on trouve les erreurs. |
+| **Preview** | Une copie du site à une adresse à part, créée pour une branche Git, pour tester sans toucher au vrai site. |
+| **Nom de domaine** | L'adresse d'un site : `sensidex.vercel.app` (gratuit, chez Vercel) ou `sensidex.fr` (à acheter). |
+| **Réécriture (rewrite)** | Une règle de l'hébergeur : « pour cette adresse, renvoie plutôt ce fichier » (`/dracaufeu` → `index.html`). |
+| **`Cache-Control`** | Une consigne envoyée au navigateur : combien de temps il peut garder un fichier sans le redemander. |
+| **Open Graph** | Les balises `og:` d'`index.html`, lues par WhatsApp, Discord… pour afficher l'aperçu d'un lien. |
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
 | **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |

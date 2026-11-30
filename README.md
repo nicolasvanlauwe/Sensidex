@@ -4,6 +4,8 @@ Un site pour retrouver en un instant les **faiblesses et résistances** de n'imp
 
 Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **téléphone**.
 
+**👉 En ligne : [sensidex.vercel.app](https://sensidex.vercel.app)**
+
 > Projet perso, non officiel. Pokémon © Nintendo / Game Freak / The Pokémon Company. Données : [PokéAPI](https://pokeapi.co). Cartes : [TCGdex](https://tcgdex.dev).
 
 ---
@@ -21,7 +23,7 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 4a | Un lien pour chaque Pokémon (`/dracaufeu`) | ✅ Fait, voir [docs/04a-liens.md](docs/04a-liens.md) |
 | 4b | Les recherches récentes | ✅ Fait, voir [docs/04b-recents.md](docs/04b-recents.md) |
 | 4c | Petits détails (bouton clair/sombre, icônes, accessibilité) | ✅ Fait, voir [docs/04c-details.md](docs/04c-details.md) |
-| 5 | Mise en ligne | ⏳ Prochaine étape |
+| 5 | Mise en ligne (Vercel, à chaque `git push`) | ✅ Fait, voir [docs/05-mise-en-ligne.md](docs/05-mise-en-ligne.md) |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
 
@@ -37,7 +39,8 @@ Tape-les dans un terminal ouvert dans le dossier `D:\pokesite` :
 | `npm test` | Lance les tests automatiques : vérifie que le calcul des types et la recherche marchent |
 | `npm run data` | Regénère la liste des Pokémon depuis PokéAPI (`npm run data -- --refresh` pour forcer le re-téléchargement) |
 | `npm run dev` | Lance le site en local. L'adresse « Network » permet de l'ouvrir sur ton téléphone (même Wi-Fi) |
-| `npm run build` | Prépare la version finale à mettre en ligne (phase 5) |
+| `npm run build` | Prépare la version finale dans `dist/` (Vercel la lance tout seul à chaque `git push`) |
+| `npm run preview` | Affiche en local la version finale préparée par `npm run build` |
 
 ---
 
@@ -70,6 +73,7 @@ pokesite/
 │   ├── components/       ← les morceaux d'interface (recherche, fiche, panneau…)
 │   └── styles/           ← le design (theme.css = toutes les couleurs)
 ├── package.json          ← la fiche d'identité du projet
+├── vercel.json           ← les réglages de l'hébergeur (tests avant mise en ligne, adresses, cache)
 ├── tsconfig.json         ← les réglages de TypeScript
 └── vite.config.ts        ← les réglages de Vite
 ```

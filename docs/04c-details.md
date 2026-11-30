@@ -155,4 +155,4 @@ Dans `theme.css`, change `--accent` (la couleur par défaut, quand aucun Pokémo
 
 ---
 
-⬅️ Précédent : [Phase 4b, les recherches récentes](04b-recents.md) · ➡️ Suite : Phase 5, la mise en ligne (à venir)
+⬅️ Précédent : [Phase 4b, les recherches récentes](04b-recents.md) · ➡️ Suite : [Phase 5, la mise en ligne](05-mise-en-ligne.md)
