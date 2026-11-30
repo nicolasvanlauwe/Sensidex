@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formGroups, groupIndexOf, shortLabel, typeChange } from "../forms";
+import { formGroups, groupIndexOf, shortLabel, tabLeader, typeChange } from "../forms";
 import { findBySlug } from "../pokemon";
 
 const slugs = (dex: number) => formGroups(dex).map((g) => g.members.map((p) => p.slug));
@@ -53,5 +53,13 @@ describe("changement de types", () => {
 
   it("Goupix d'Alola : Feu devient Glace", () => {
     expect(typeChange(["fire"], ["ice"])).toEqual({ lost: ["fire"], gained: ["ice"] });
+  });
+});
+
+describe("forme qui représente l'onglet", () => {
+  it("Méga-Dracaufeu Y est représenté par Dracaufeu, Méga-Dracaufeu X par lui-même", () => {
+    expect(tabLeader(findBySlug("charizard-mega-y")!).slug).toBe("charizard");
+    expect(tabLeader(findBySlug("charizard-mega-x")!).slug).toBe("charizard-mega-x");
+    expect(tabLeader(findBySlug("pikachu")!).slug).toBe("pikachu");
   });
 });

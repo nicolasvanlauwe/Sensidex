@@ -1,16 +1,16 @@
-import { useState } from "react";
 import type { Pokemon } from "./lib/pokemon";
 import { TYPE_INFO } from "./lib/types";
 import { cssVars } from "./lib/css";
 import { SearchBar } from "./components/SearchBar";
 import { PokemonView } from "./components/PokemonView";
+import { useUrlPokemon } from "./hooks/useUrlPokemon";
 
 export function App() {
-  // Le Pokémon affiché. « null » = personne, on montre l'écran d'accueil.
-  const [selected, setSelected] = useState<Pokemon | null>(null);
+  // Le Pokémon affiché, lu dans l'adresse (« /dracaufeu »). « null » = l'accueil.
+  const [selected, go] = useUrlPokemon();
 
   function select(p: Pokemon) {
-    setSelected(p);
+    go(p);
     window.scrollTo({ top: 0 });
   }
 
@@ -27,7 +27,7 @@ export function App() {
 
       <main className="page">
         <header className="top">
-          <button className="brand" onClick={() => setSelected(null)} aria-label="Sensidex, retour à l'accueil">
+          <button className="brand" onClick={() => go(null)} aria-label="Sensidex, retour à l'accueil">
             <span className="brand-mark" aria-hidden="true" />
             Sensidex
           </button>
@@ -35,7 +35,7 @@ export function App() {
         </header>
 
         {selected ? (
-          <PokemonView pokemon={selected} onSelect={select} />
+          <PokemonView pokemon={selected} onChangeForm={(p) => go(p, { replace: true })} />
         ) : (
           <section className="welcome">
             <h1>Qu'est-ce qui fait mal à ton Pokémon ?</h1>

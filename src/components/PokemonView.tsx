@@ -6,11 +6,12 @@ import { TypeChip } from "./TypeChip";
 
 interface Props {
   pokemon: Pokemon;
-  onSelect: (p: Pokemon) => void;
+  /** Appelée quand on clique sur un onglet de forme. */
+  onChangeForm: (p: Pokemon) => void;
 }
 
 /** La fiche d'un Pokémon : identité, onglets des formes, cartes et faiblesses. */
-export function PokemonView({ pokemon, onSelect }: Props) {
+export function PokemonView({ pokemon, onChangeForm }: Props) {
   const groups = formGroups(pokemon.dex);
   const active = groupIndexOf(groups, pokemon);
   // On affiche toujours la 1re forme de l'onglet (ex : « Méga-Dracaufeu Y » → onglet « Dracaufeu »).
@@ -29,7 +30,7 @@ export function PokemonView({ pokemon, onSelect }: Props) {
       </section>
 
       {groups.length > 1 && (
-        <FormTabs groups={groups} active={active} onChange={(i) => onSelect(groups[i].members[0])} />
+        <FormTabs groups={groups} active={active} onChange={(i) => onChangeForm(groups[i].members[0])} />
       )}
 
       <Showcase key={shown.id} pokemon={shown} groups={groups} groupIndex={active} />

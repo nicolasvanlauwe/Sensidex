@@ -194,4 +194,4 @@ Dans `scripts/build-data.mjs`, retire `"fluffy",` de la liste `USEFUL_ABILITIES`
 
 ---
 
-⬅️ Précédent : [Phase 3b, les cartes](03b-cartes.md) · ➡️ Suite : Phase 4, finitions (à venir)
+⬅️ Précédent : [Phase 3b, les cartes](03b-cartes.md) · ➡️ Suite : [Phase 4a, un lien pour chaque Pokémon](04a-liens.md)

@@ -37,7 +37,9 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
 | **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |
-| **Slug** | Un identifiant lisible, sans espace ni accent : `charizard-mega-x`. Pratique dans les adresses web. |
+| **Slug** | Un identifiant lisible, sans espace ni accent : `mega-dracaufeu-x`. Pratique dans les adresses web. |
+| **Adresse (URL)** | Ce qu'on tape dans la barre du navigateur : `https://site.fr/dracaufeu`. |
+| **Chemin (pathname)** | La partie de l'adresse après le nom du site : `/dracaufeu`. Se lit avec `window.location.pathname`. |
 | **Normaliser** | Mettre un texte sous une forme standard pour comparer facilement (minuscules, sans accents). |
 | **Distance d'édition** | Le nombre minimum de corrections pour passer d'un mot à un autre. Sert à tolérer les fautes de frappe. |
 
@@ -75,6 +77,11 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **`useEffect`** | Fait quelque chose **après** l'affichage (lancer une requête…). Se relance quand ses « dépendances » changent. |
 | **Hook** | Une fonction React qui commence par `use` (`useState`, `useEffect`, ou une maison comme `useCards`). |
 | **Remonter l'état** | Ranger une mémoire dans le parent commun de deux composants qui en ont besoin. |
+| **SPA** | *Single Page Application* : une seule page HTML, et React affiche le bon contenu selon l'adresse. |
+| **Historique** | La pile des pages visitées, que parcourent les boutons retour et suivant. |
+| **`pushState` / `replaceState`** | Changent l'adresse sans recharger la page : `push` ajoute une étape à l'historique, `replace` remplace l'étape actuelle. |
+| **`popstate`** | L'événement déclenché quand on appuie sur retour ou suivant. |
+| **Hook maison** | Un hook qu'on écrit soi-même pour ranger une logique (`useUrlPokemon`, `useCards`). |
 | **Accessibilité** | Rendre le site utilisable par tout le monde, y compris avec un lecteur d'écran ou au clavier. |
 
 ## Syntaxe TypeScript / JavaScript rencontrée
@@ -100,4 +107,7 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `async` / `await` | Une fonction `async` peut **attendre** (`await`) une réponse, par exemple d'Internet. |
 | `promesse.then(f)` | « Quand la réponse arrive, exécute `f` ». |
 | `try { … } catch { … }` | « Essaie ce bloc ; s'il plante, fais plutôt ça ». |
+| `/[^a-z0-9]+/g` | Une **expression régulière** : un motif de texte à chercher (ici : tout ce qui n'est ni lettre ni chiffre, partout). |
+| `null` / `undefined` | Deux façons de dire « rien ». |
+| `new Set(liste)` | Une collection **sans doublons**. |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |

@@ -128,6 +128,8 @@ const [selected, setSelected] = useState<Pokemon | null>(null);
 - `selected` : le Pokémon affiché (`null` au départ = personne → écran d'accueil).
 - `setSelected` : la fonction pour le changer.
 
+> ℹ️ Depuis la phase 4a, le Pokémon est lu dans l'adresse de la page avec le hook `useUrlPokemon`, qui s'utilise comme `useState` : voir [04a](04a-liens.md).
+
 **La règle d'or de React :** quand on appelle `setSelected(pikachu)`, React **redessine** automatiquement le composant avec la nouvelle valeur. On ne modifie jamais la page à la main : on change l'état, et React s'occupe du reste.
 
 ```tsx

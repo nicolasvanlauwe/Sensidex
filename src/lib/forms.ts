@@ -70,3 +70,12 @@ export function typeChange(baseTypes: readonly TypeId[], formTypes: readonly Typ
     gained: formTypes.filter((t) => !baseTypes.includes(t)),
   };
 }
+
+/**
+ * La forme qui représente l'onglet de ce Pokémon (la 1re de son groupe).
+ * « Méga-Dracaufeu Y » → « Dracaufeu » (mêmes types, même onglet) ; « Méga-Dracaufeu X » → lui-même.
+ */
+export function tabLeader(p: Pokemon): Pokemon {
+  const groups = formGroups(p.dex);
+  return groups[groupIndexOf(groups, p)]?.members[0] ?? p;
+}
