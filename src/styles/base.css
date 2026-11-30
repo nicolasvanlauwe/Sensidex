@@ -15,6 +15,16 @@ body {
 }
 
 button { font: inherit; color: inherit; }
+
+/* Texte invisible à l'écran mais lu par les lecteurs d'écran (ex : titres de colonnes sans texte visible) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 img { max-width: 100%; }
 
 /* Les variables du halo ont une valeur par défaut ; App.tsx les remplace par les couleurs des types. */

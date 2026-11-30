@@ -151,6 +151,6 @@ La mise en ligne échoue (en rouge dans **Deployments**), et le journal montre l
 
 ---
 
-⬅️ Précédent : [Phase 4c, les petits détails](04c-details.md)
+⬅️ Précédent : [Phase 4c, les petits détails](04c-details.md) · ➡️ Suite : [Phase 6, les statistiques](06-statistiques.md)
 
 🎉 **Bravo, Sensidex est en ligne !** Pour la suite, quelques idées : le côté **attaque** (quels types ton Pokémon frappe fort), un **constructeur d'équipe** (les faiblesses communes d'une équipe de 6), ou un **vrai nom de domaine**.

@@ -1,6 +1,7 @@
 import raw from "../data/pokemon.json";
 import type { TypeId } from "./types";
 import type { PokemonAbility } from "./abilities";
+import type { Stats } from "./stats";
 
 export interface Pokemon {
   id: number;
@@ -12,6 +13,8 @@ export interface Pokemon {
   enForm?: string;
   types: TypeId[];
   gen: number;
+  /** Les 6 stats de base : [PV, Attaque, Défense, Atq. Spé., Déf. Spé., Vitesse]. */
+  stats: Stats;
   alt?: 1;
   mega?: 1;
   /** Seulement les talents qui changent les dégâts selon le type (voir lib/abilities.ts). */

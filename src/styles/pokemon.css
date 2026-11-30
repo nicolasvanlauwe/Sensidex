@@ -218,3 +218,77 @@ details.neutral .row-chips { margin-top: 10px; }
 @media (min-width: 720px) {
   .artwork { width: 300px; }
 }
+
+/* --- Statistiques --- */
+.stats .section-label { margin-bottom: 10px; }
+
+/* Petit sélecteur quand les formes d'un onglet ont des stats différentes (Dracaufeu / Méga Y) */
+.stats-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.stats-switch button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stats-switch button[aria-pressed="true"] { background: var(--surface-solid); color: var(--fg); border-color: transparent; box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.18); }
+.stats-switch button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums; /* chiffres de même largeur : les colonnes restent alignées */
+}
+.stats-table thead th {
+  padding-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+}
+.stats-table tbody th,
+.stats-table tfoot th {
+  padding: 5px 8px 5px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+}
+.stats-table td { padding-block: 5px; } /* même hauteur que les titres de ligne : tout reste aligné */
+.stat-base {
+  width: 3ch;
+  padding-right: 10px;
+  font-weight: 800;
+  text-align: right;
+}
+.stat-bar { width: 100%; }
+.stat-bar span {
+  display: block;
+  width: var(--w);
+  min-width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c);
+}
+.stat-range {
+  padding-left: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.stats-table tfoot th,
+.stats-table tfoot td { padding-top: 9px; border-top: 1px solid var(--line); }
+.stats-table tfoot th { color: var(--fg); font-weight: 700; }
+
+.stats-note { margin: 12px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.45; }

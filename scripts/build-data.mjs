@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache", "csv");
 const OUT = join(ROOT, "src", "data", "pokemon.json");
 const BASE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv";
-const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types", "pokemon_abilities", "abilities"];
+const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types", "pokemon_abilities", "abilities", "pokemon_stats"];
 const LANG = { fr: "5", en: "9" };
 const refresh = process.argv.includes("--refresh");
 
@@ -69,7 +69,7 @@ async function load(name) {
 }
 
 await mkdir(CACHE, { recursive: true });
-const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types, pokemonAbilities, abilities] =
+const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types, pokemonAbilities, abilities, pokemonStats] =
   await Promise.all(FILES.map(load));
 
 const typeById = Object.fromEntries(types.map((t) => [t.id, t.identifier]));
@@ -90,6 +90,13 @@ const abilityById = Object.fromEntries(abilities.map((a) => [a.id, a.identifier]
 const abilitiesByPokemon = {};
 for (const r of pokemonAbilities) {
   (abilitiesByPokemon[r.pokemon_id] ??= []).push({ id: abilityById[r.ability_id], hidden: r.is_hidden === "1" });
+}
+
+// Stats de base : une ligne par Pokémon et par stat. stat_id 1 à 6 = PV, Attaque, Défense, Atq. Spé., Déf. Spé., Vitesse.
+const statsByPokemon = {};
+for (const r of pokemonStats) {
+  const i = Number(r.stat_id) - 1;
+  if (i >= 0 && i < 6) (statsByPokemon[r.pokemon_id] ??= [])[i] = Number(r.base_stat);
 }
 
 const defaultFormByPokemon = {};
@@ -121,6 +128,8 @@ for (const p of pokemon) {
   }
   entry.types = typesByPokemon[p.id].filter(Boolean);
   entry.gen = genBySpecies[p.species_id];
+  // Les 6 stats de base, toujours dans le même ordre : [PV, Attaque, Défense, Atq. Spé., Déf. Spé., Vitesse].
+  entry.stats = statsByPokemon[p.id];
   if (!isDefault) entry.alt = 1;
   if (form?.is_mega === "1") entry.mega = 1;
 

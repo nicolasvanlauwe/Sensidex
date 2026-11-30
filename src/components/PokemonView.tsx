@@ -2,6 +2,7 @@ import { dexLabel, type Pokemon } from "../lib/pokemon";
 import { formGroups, groupIndexOf } from "../lib/forms";
 import { FormTabs } from "./FormTabs";
 import { Showcase } from "./Showcase";
+import { StatsPanel } from "./StatsPanel";
 import { TypeChip } from "./TypeChip";
 
 interface Props {
@@ -34,6 +35,8 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
       )}
 
       <Showcase key={shown.id} pokemon={shown} groups={groups} groupIndex={active} />
+
+      <StatsPanel key={`stats-${shown.id}`} members={groups[active].members} />
     </>
   );
 }

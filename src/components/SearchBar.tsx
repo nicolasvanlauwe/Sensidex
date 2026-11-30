@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { search } from "../lib/search";
 import { dexLabel, spriteUrls, type Pokemon } from "../lib/pokemon";
 import { FallbackImg } from "./FallbackImg";
@@ -14,13 +14,30 @@ export function SearchBar({ onSelect }: Props) {
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0); // la suggestion surlignée (clavier)
   const inputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Vrai pendant qu'un doigt (ou la souris) appuie sur la liste : il ne faut surtout pas la fermer à ce moment-là.
+  const pressingList = useRef(false);
   const listId = useId();
 
   // On relance la recherche seulement quand le texte change.
   const results = useMemo(() => search(query, 8), [query]);
   const showList = open && results.length > 0;
 
+  // La liste est ouverte : un toucher ou un clic AILLEURS sur la page la referme.
+  useEffect(() => {
+    if (!showList) {
+      pressingList.current = false; // liste fermée : plus d'appui en cours
+      return;
+    }
+    function onPointerDown(e: PointerEvent) {
+      if (!formRef.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [showList]);
+
   function choose(p: Pokemon) {
+    pressingList.current = false;
     onSelect(p);
     setQuery("");
     setOpen(false);
@@ -43,7 +60,7 @@ export function SearchBar({ onSelect }: Props) {
   }
 
   return (
-    <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
+    <form ref={formRef} className="search" role="search" onSubmit={(e) => e.preventDefault()}>
       <span className="search-field">
         <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -71,13 +88,24 @@ export function SearchBar({ onSelect }: Props) {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          onBlur={() => setOpen(false)}
+          onBlur={() => {
+          // Sur téléphone, toucher une suggestion retire d'abord le focus du champ (le clavier se ferme).
+          // Si on fermait la liste à ce moment-là, le toucher tomberait dans le vide : le choix serait perdu.
+          if (!pressingList.current) setOpen(false);
+        }}
           onKeyDown={onKeyDown}
         />
       </span>
 
       {showList && (
-        <ul className="suggestions" id={listId} role="listbox">
+        <ul
+          className="suggestions"
+          id={listId}
+          role="listbox"
+          onPointerDown={() => (pressingList.current = true)}
+          // Le doigt glisse pour faire défiler la liste : ce n'est pas un choix, on oublie l'appui.
+          onPointerCancel={() => (pressingList.current = false)}
+        >
           {results.map((p, i) => (
             <li
               key={p.id}
