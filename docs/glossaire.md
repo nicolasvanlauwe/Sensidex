@@ -29,12 +29,30 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 
 | Mot | Explication |
 |---|---|
-| **API** | Un service qui fournit des données à d'autres programmes. PokéAPI fournit des données Pokémon. |
+| **API** | Un service qui fournit des données à d'autres programmes. PokéAPI fournit des données Pokémon, TCGdex les cartes. |
 | **CSV** | Un fichier tableau en texte : une ligne par élément, des colonnes séparées par des virgules. |
 | **JSON** | Un format texte pour stocker des données structurées : `{ "nom": "Pikachu", "types": ["electric"] }`. |
 | **Slug** | Un identifiant lisible, sans espace ni accent : `charizard-mega-x`. Pratique dans les adresses web. |
 | **Normaliser** | Mettre un texte sous une forme standard pour comparer facilement (minuscules, sans accents). |
 | **Distance d'édition** | Le nombre minimum de corrections pour passer d'un mot à un autre. Sert à tolérer les fautes de frappe. |
+
+## Design et CSS
+
+| Mot | Explication |
+|---|---|
+| **Maquette** | Un brouillon visuel du site, fait vite pour valider l'apparence avant de coder pour de vrai. |
+| **HTML** | Le langage du **contenu** d'une page : titres, textes, images, boutons. |
+| **CSS** | Le langage de l'**apparence** : couleurs, tailles, positions, animations. |
+| **Variable CSS** | Une valeur nommée, comme `--bg: #eceef3;`, réutilisée avec `var(--bg)`. On la change à un seul endroit. |
+| **Media query** | Une règle CSS conditionnelle : `@media (prefers-color-scheme: dark)` = « si le téléphone est en mode sombre ». |
+| **Mode sombre** | Une version de la page avec un fond foncé, choisie automatiquement selon les réglages du téléphone. |
+| **Dégradé** | Un passage progressif d'une couleur à une autre (`linear-gradient`, `radial-gradient` en cercle). |
+| **Carrousel** | Une rangée d'éléments qu'on fait défiler sur le côté (ici, les cartes). |
+| **Scroll snap** | Le défilement qui « s'aimante » pour s'arrêter pile sur un élément. |
+| **Marge négative** | Une marge en dessous de zéro, qui fait remonter un élément sur le précédent. C'est l'astuce du panneau qui chevauche. |
+| **Pseudo-élément** | `::before` / `::after` : un élément « fantôme » créé par le CSS, utile pour ajouter une couche décorative. |
+| **WebP / JPEG** | Deux formats d'image. WebP est plus léger, mais les vieux appareils ne savent pas l'afficher. |
+| **Mobile d'abord** | On conçoit d'abord pour le téléphone, puis on adapte pour les grands écrans. |
 
 ## Syntaxe TypeScript / JavaScript rencontrée
 

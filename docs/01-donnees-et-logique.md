@@ -304,4 +304,4 @@ Ouvre `src/data/pokemon.json` dans VS Code. Fais `Ctrl+F` et cherche `"Lougaroc`
 
 ---
 
-⬅️ Précédent : [Phase 0, outils](00-outils-et-installation.md) · ➡️ Suite : Phase 2, maquette du design (à venir)
+⬅️ Précédent : [Phase 0, outils](00-outils-et-installation.md) · ➡️ Suite : [Phase 2, maquette du design](02-maquette-design.md)

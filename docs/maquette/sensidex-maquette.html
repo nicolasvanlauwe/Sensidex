@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensidex maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Mise en page : une colonne centrée. La carte est la scène, le panneau des faiblesses remonte sur son bas. */
+  :root {
+    --bg: #eceef3;
+    --bg-2: #e2e5ec;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-solid: #ffffff;
+    --fg: #151821;
+    --muted: #5b6172;
+    --line: rgba(21, 24, 33, 0.10);
+    --field: rgba(255, 255, 255, 0.85);
+    --glow: #f08a3c;          /* couleur du type principal du Pokémon (Feu) */
+    --glow-2: #7f9fe0;        /* couleur du second type (Vol) */
+    --glow-strength: 0.42;
+    --x4: #c92f45;
+    --x2: #df6a2e;
+    --x05: #2f8f5f;
+    --x025: #1f6e49;
+    --x0: #5f6676;
+    --shadow: 0 30px 60px -20px rgba(30, 20, 10, 0.35), 0 10px 20px -10px rgba(30, 20, 10, 0.25);
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --card-w: min(64vw, 280px);
+    --radius-card: calc(var(--card-w) * 0.045);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0f14; --bg-2: #141720;
+      --surface: rgba(22, 25, 34, 0.78); --surface-solid: #161922;
+      --fg: #eef0f5; --muted: #9aa1b2; --line: rgba(255, 255, 255, 0.08);
+      --field: rgba(255, 255, 255, 0.06);
+      --glow-strength: 0.55;
+      --x4: #ff5a6e; --x2: #ff9354; --x05: #4cc68a; --x025: #35a874; --x0: #8b93a5;
+      --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0f14; --bg-2: #141720;
+    --surface: rgba(22, 25, 34, 0.78); --surface-solid: #161922;
+    --fg: #eef0f5; --muted: #9aa1b2; --line: rgba(255, 255, 255, 0.08);
+    --field: rgba(255, 255, 255, 0.06);
+    --glow-strength: 0.55;
+    --x4: #ff5a6e; --x2: #ff9354; --x05: #4cc68a; --x025: #35a874; --x0: #8b93a5;
+    --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+
+  /* Halo coloré derrière la carte, aux couleurs des types */
+  .ambient {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 40% at 50% 34%, color-mix(in srgb, var(--glow) calc(var(--glow-strength) * 100%), transparent), transparent 70%),
+      radial-gradient(45% 30% at 78% 18%, color-mix(in srgb, var(--glow-2) calc(var(--glow-strength) * 60%), transparent), transparent 70%),
+      linear-gradient(180deg, var(--bg), var(--bg-2));
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 460px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 14px 32px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* En-tête + recherche */
+  .top { display: flex; align-items: center; gap: 12px; }
+  .brand {
+    font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .brand-mark {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: conic-gradient(from 200deg, var(--glow), var(--glow-2), var(--glow));
+    box-shadow: inset 0 0 0 4px var(--bg), 0 0 0 1px var(--line);
+  }
+  .search { flex: 1; min-width: 0; position: relative; }
+  .search input {
+    width: 100%; height: 42px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--field);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    color: var(--fg); font: inherit; font-size: 0.95rem;
+    padding: 0 16px 0 40px;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+  .toast {
+    font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: -8px;
+  }
+
+  /* Identité du Pokémon */
+  .identity { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .identity h1 {
+    margin: 0; font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 800;
+    letter-spacing: -0.035em; line-height: 1; text-wrap: balance;
+  }
+  .dex { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; display: block; margin-bottom: 6px; }
+  .types { display: flex; gap: 6px; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 11px; border-radius: 999px;
+    background: var(--c); color: var(--ink);
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
+  }
+  .chip.lg { height: 30px; padding: 0 13px; font-size: 0.85rem; }
+
+  /* Carrousel de cartes */
+  .stage { position: relative; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .track {
+    display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 10px calc(50% - var(--card-w) / 2) 24px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 var(--card-w); scroll-snap-align: center;
+    perspective: 900px;
+    transition: transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
+    transform: scale(0.88); opacity: 0.55; filter: saturate(0.7);
+  }
+  .slide.is-active { transform: scale(1); opacity: 1; filter: none; }
+
+  .card {
+    --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --o: 0;
+    position: relative; aspect-ratio: 600 / 825; width: 100%; max-width: 100%;
+    border-radius: var(--radius-card); overflow: hidden;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), box-shadow 0.4s;
+    box-shadow: var(--shadow);
+    background: var(--surface-solid);
+  }
+  .card.is-tilting { transition: transform 0.08s linear; }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+  /* Reflet holographique */
+  .card::before, .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+  .card::before {
+    background: linear-gradient(115deg,
+      transparent 20%, rgba(255, 70, 120, .55) 36%, rgba(255, 220, 90, .55) 44%,
+      rgba(90, 255, 200, .55) 52%, rgba(90, 160, 255, .55) 60%, transparent 76%);
+    background-size: 250% 250%;
+    background-position: var(--mx) var(--my);
+    mix-blend-mode: color-dodge; opacity: calc(var(--o) * 0.5);
+    transition: opacity 0.3s;
+  }
+  .card::after {
+    background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 45%);
+    mix-blend-mode: overlay; opacity: var(--o);
+    transition: opacity 0.3s;
+  }
+  /* Sur écran tactile : un reflet qui balaie la carte tout seul */
+  @media (hover: none) {
+    .slide.is-active .card { --o: 0.7; animation: sheen 5s ease-in-out infinite; }
+  }
+  @keyframes sheen {
+    0%, 100% { --mx: 10%; --my: 20%; }
+    50% { --mx: 90%; --my: 80%; }
+  }
+  @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+  @property --my { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+  .nav-btn {
+    position: absolute; top: calc(10px + var(--card-w) * 0.6); transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: var(--fg); display: none; place-items: center; cursor: pointer; z-index: 3;
+  }
+  .nav-btn:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+  .nav-btn.prev { left: max(8px, env(safe-area-inset-left, 0px)); }
+  .nav-btn.next { right: max(8px, env(safe-area-inset-right, 0px)); }
+  @media (hover: hover) and (min-width: 520px) { .nav-btn { display: grid; } }
+
+  /* Panneau des faiblesses qui chevauche le bas de la carte */
+  .panel {
+    position: relative; z-index: 2;
+    margin-top: calc(-1 * var(--card-w) * 0.42);
+    border-radius: 24px;
+    background: var(--surface);
+    backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid var(--line);
+    box-shadow: 0 -12px 40px -18px color-mix(in srgb, var(--glow) 70%, transparent);
+    padding: 14px 16px 18px;
+    transition: margin-top 0.45s cubic-bezier(.2, .8, .2, 1);
+  }
+  .panel.is-lowered { margin-top: 0; }
+  .panel::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 24px 24px 0 0;
+    background: linear-gradient(90deg, var(--glow), var(--glow-2));
+    opacity: 0.9;
+  }
+
+  .card-info { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .card-meta { flex: 1; min-width: 0; }
+  .card-meta strong { display: block; font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta span { font-size: 0.78rem; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .count { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Onglets des formes (Méga-évolutions dont les types changent) */
+  .forms { display: flex; flex-direction: column; gap: 8px; margin-top: -4px; }
+  .forms-tabs {
+    display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+    background: var(--field); border: 1px solid var(--line);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .forms-tabs::-webkit-scrollbar { display: none; }
+  .forms-tabs button {
+    flex: 1 0 auto; height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: background 0.25s, color 0.25s;
+  }
+  .forms-tabs button[aria-selected="true"] { background: var(--surface-solid); color: var(--fg); box-shadow: 0 2px 8px -2px rgba(0,0,0,.18); }
+  .forms-tabs button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+  .forms-note { font-size: 0.8rem; color: var(--muted); margin: 0; padding-inline: 6px; }
+  .forms-note b { color: var(--fg); font-weight: 700; }
+
+  .toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent; color: var(--fg);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .toggle svg { transition: transform 0.3s; }
+  .panel.is-lowered .toggle svg { transform: rotate(180deg); }
+  .toggle:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+  .dots { display: flex; justify-content: center; gap: 6px; padding-top: 10px; }
+  .dots button {
+    width: 7px; height: 7px; padding: 0; border-radius: 999px; border: 0;
+    background: var(--line); cursor: pointer; transition: width 0.3s, background 0.3s;
+  }
+  .dots button[aria-current="true"] { width: 22px; background: var(--fg); }
+  .dots button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 16px 0 10px;
+  }
+
+  .rows { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: grid; grid-template-columns: 56px 1fr; align-items: start; gap: 12px; }
+  .mult {
+    height: 30px; border-radius: 10px;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 700; font-size: 0.95rem;
+    color: var(--m); background: color-mix(in srgb, var(--m) 14%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+  .row-body { min-width: 0; }
+  .row-title { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; line-height: 1.2; padding-top: 1px; }
+  .row-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  details.neutral { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  details.neutral summary {
+    cursor: pointer; font-size: 0.82rem; color: var(--muted); font-weight: 600; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  details.neutral summary::-webkit-details-marker { display: none; }
+  details.neutral summary::after { content: "+"; font-family: var(--mono); font-size: 1rem; }
+  details.neutral[open] summary::after { content: "−"; }
+  details.neutral .row-chips { margin-top: 10px; }
+
+  footer { font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.6; padding-top: 6px; }
+  footer p { margin: 0 0 4px; }
+
+  .badge-mock {
+    align-self: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 10px;
+  }
+
+  @media (min-width: 720px) {
+    :root { --card-w: 300px; }
+    .page { padding-block: 28px 40px; gap: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Sensidex</div>
+    <form class="search" id="search-form" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rechercher un Pokémon</label>
+      <input id="q" type="search" placeholder="Rechercher un Pokémon…" autocomplete="off">
+    </form>
+  </header>
+  <p class="toast" id="toast" hidden>Maquette : la recherche arrivera en phase 3.</p>
+
+  <section class="identity">
+    <div>
+      <span class="dex">N° 0006</span>
+      <h1 id="name">Dracaufeu</h1>
+    </div>
+    <div class="types" id="types"></div>
+  </section>
+
+  <section class="forms" aria-label="Formes">
+    <div class="forms-tabs" id="forms-tabs" role="tablist"></div>
+    <p class="forms-note" id="forms-note"></p>
+  </section>
+
+  <section class="stage" aria-label="Cartes de Dracaufeu">
+    <button class="nav-btn prev" id="prev" aria-label="Carte précédente">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <div class="track" id="track"></div>
+    <button class="nav-btn next" id="next" aria-label="Carte suivante">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </section>
+
+  <section class="panel" id="panel" aria-label="Faiblesses et résistances">
+    <div class="card-info">
+      <div class="card-meta">
+        <strong id="card-name">Dracaufeu ex</strong>
+        <span id="card-set">EX Rouge Feu &amp; Vert Feuille</span>
+      </div>
+      <div class="count" id="card-count">1 / 5</div>
+      <button class="toggle" id="toggle" aria-label="Baisser le panneau pour voir toute la carte" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Choisir une carte"></div>
+
+    <div class="section-label">Dégâts subis</div>
+    <div class="rows" id="rows"></div>
+
+    <details class="neutral">
+      <summary id="neutral-summary">Dégâts normaux ×1</summary>
+      <div class="row-chips" id="neutral"></div>
+    </details>
+  </section>
+
+  <span class="badge-mock">Maquette · phase 2</span>
+
+  <footer>
+    <p>Images des cartes via TCGdex.</p>
+    <p>Pokémon et les cartes Pokémon sont © Nintendo, Creatures Inc., GAME FREAK et The Pokémon Company. Sensidex est un site de fan non officiel et gratuit.</p>
+  </footer>
+</main>
+
+<script>
+  // Adresse de l'image de chaque carte sur TCGdex (format : série/extension/numéro)
+  const IMG = {
+    "ex6-105": "https://assets.tcgdex.net/fr/ex/ex6/105/high.webp",
+    "neo4-107": "https://assets.tcgdex.net/fr/neo/neo4/107/high.webp",
+    "bw8-136": "https://assets.tcgdex.net/fr/bw/bw8/136/high.webp",
+    "ex3-100": "https://assets.tcgdex.net/fr/ex/ex3/100/high.webp",
+    "me02.5-294": "https://assets.tcgdex.net/fr/me/me02.5/294/high.webp",
+    "me02-125": "https://assets.tcgdex.net/fr/me/me02/125/high.webp",
+    "me02-130": "https://assets.tcgdex.net/fr/me/me02/130/high.webp",
+    "me02-109": "https://assets.tcgdex.net/fr/me/me02/109/high.webp",
+  };
+
+  const TYPES = {
+    normal: ["Normal", "#9a9da1", "#fff"], fire: ["Feu", "#f08a3c", "#fff"], water: ["Eau", "#3d8fe0", "#fff"],
+    electric: ["Électrik", "#f2c935", "#3b2f00"], grass: ["Plante", "#4fb35a", "#fff"], ice: ["Glace", "#5ccad0", "#063a3d"],
+    fighting: ["Combat", "#d33f61", "#fff"], poison: ["Poison", "#a95ccb", "#fff"], ground: ["Sol", "#d1773f", "#fff"],
+    flying: ["Vol", "#7f9fe0", "#fff"], psychic: ["Psy", "#f2607a", "#fff"], bug: ["Insecte", "#92b827", "#fff"],
+    rock: ["Roche", "#b8a66e", "#fff"], ghost: ["Spectre", "#5a62b0", "#fff"], dragon: ["Dragon", "#3a66d6", "#fff"],
+    dark: ["Ténèbres", "#5b5260", "#fff"], steel: ["Acier", "#5a8fa3", "#fff"], fairy: ["Fée", "#e486d8", "#fff"],
+  };
+
+  // Une entrée par combinaison de types. Les formes aux mêmes types (Méga-Dracaufeu Y)
+  // partagent l'onglet de la forme de base, puisque leurs faiblesses sont identiques.
+  const FORMS = [
+    {
+      tab: "Dracaufeu", name: "Dracaufeu", types: ["fire", "flying"],
+      note: "Comprend aussi <b>Méga-Dracaufeu Y</b>, qui garde les mêmes types.",
+      sensi: { rock: 4, water: 2, electric: 2, fire: 0.5, fighting: 0.5, steel: 0.5, fairy: 0.5, grass: 0.25, bug: 0.25, ground: 0 },
+      cards: [
+        { img: "ex6-105", name: "Dracaufeu ex", set: "EX Rouge Feu & Vert Feuille" },
+        { img: "neo4-107", name: "Dracaufeu brillant", set: "Neo Destiny" },
+        { img: "bw8-136", name: "Dracaufeu", set: "Tempête Plasma" },
+        { img: "ex3-100", name: "Dracaufeu", set: "EX Dragon" },
+        { img: "me02.5-294", name: "Méga-Dracaufeu Y-ex", set: "Héros Transcendants" },
+      ],
+    },
+    {
+      tab: "Méga-Dracaufeu X", name: "Méga-Dracaufeu X", types: ["fire", "dragon"],
+      note: "Les types changent : <b>Vol</b> devient <b>Dragon</b>.",
+      sensi: { ground: 2, rock: 2, dragon: 2, bug: 0.5, steel: 0.5, electric: 0.5, fire: 0.25, grass: 0.25 },
+      cards: [
+        { img: "me02-125", name: "Méga-Dracaufeu X-ex", set: "Flammes Fantasmagoriques" },
+        { img: "me02-130", name: "Méga-Dracaufeu X-ex", set: "Flammes Fantasmagoriques" },
+        { img: "me02-109", name: "Méga-Dracaufeu X-ex", set: "Flammes Fantasmagoriques" },
+      ],
+    },
+  ];
+
+  const ROWS = [
+    { m: 4, label: "×4", title: "Très vulnérable", color: "var(--x4)" },
+    { m: 2, label: "×2", title: "Vulnérable", color: "var(--x2)" },
+    { m: 0.5, label: "×½", title: "Résiste", color: "var(--x05)" },
+    { m: 0.25, label: "×¼", title: "Résiste fortement", color: "var(--x025)" },
+    { m: 0, label: "×0", title: "Immunisé", color: "var(--x0)" },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const chip = (t, big) => {
+    const [fr, c, ink] = TYPES[t];
+    return `<span class="chip${big ? " lg" : ""}" style="--c:${c};--ink:${ink}">${fr}</span>`;
+  };
+
+  const track = $("track"), dots = $("dots"), root = document.documentElement;
+  let form = FORMS[0], slides = [], active = 0;
+
+  // Onglets des formes
+  $("forms-tabs").innerHTML = FORMS.map((f, i) =>
+    `<button role="tab" id="form-${i}" aria-selected="${i === 0}" data-i="${i}">${f.tab}</button>`).join("");
+  $("forms-tabs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) showForm(+b.dataset.i);
+  });
+
+  function showForm(i) {
+    form = FORMS[i];
+    [...$("forms-tabs").children].forEach((b, k) => b.setAttribute("aria-selected", String(k === i)));
+    $("name").textContent = form.name;
+    $("types").innerHTML = form.types.map(t => chip(t, true)).join("");
+    $("forms-note").innerHTML = form.note;
+    root.style.setProperty("--glow", TYPES[form.types[0]][1]);
+    root.style.setProperty("--glow-2", TYPES[form.types[1] || form.types[0]][1]);
+
+    // Faiblesses
+    $("rows").innerHTML = ROWS.map(r => {
+      const list = Object.keys(form.sensi).filter(t => form.sensi[t] === r.m);
+      if (!list.length) return "";
+      return `<div class="row" style="--m:${r.color}">
+        <div class="mult">${r.label}</div>
+        <div class="row-body"><div class="row-title">${r.title}</div><div class="row-chips">${list.map(t => chip(t)).join("")}</div></div>
+      </div>`;
+    }).join("");
+    const neutral = Object.keys(TYPES).filter(t => !(t in form.sensi));
+    $("neutral").innerHTML = neutral.map(t => chip(t)).join("");
+    $("neutral-summary").textContent = `Dégâts normaux ×1 (${neutral.length} types)`;
+
+    // Cartes
+    track.innerHTML = form.cards.map((c, k) => `
+      <div class="slide${k === 0 ? " is-active" : ""}" data-i="${k}">
+        <div class="card"><img src="${IMG[c.img]}" alt="Carte ${c.name}, ${c.set}" width="480" height="660" draggable="false"></div>
+      </div>`).join("");
+    dots.innerHTML = form.cards.map((c, k) =>
+      `<button role="tab" aria-label="Carte ${k + 1} : ${c.name}" aria-current="${k === 0}" data-i="${k}"></button>`).join("");
+    slides = [...track.children];
+    slides.forEach((s, k) => s.addEventListener("click", () => { if (k !== active) goTo(k); }));
+    bindTilt();
+    track.scrollLeft = 0;
+    active = -1;
+    setActive(0);
+  }
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+    const c = form.cards[i];
+    $("card-name").textContent = c.name;
+    $("card-set").textContent = c.set;
+    $("card-count").textContent = `${i + 1} / ${form.cards.length}`;
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(form.cards.length - 1, i));
+    const s = slides[i];
+    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2, behavior: "smooth" });
+  }
+  let raf;
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      slides.forEach((s, k) => {
+        const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - center);
+        if (d < dist) { dist = d; best = k; }
+      });
+      setActive(best);
+    });
+  }, { passive: true });
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.i); });
+  $("prev").addEventListener("click", () => goTo(active - 1));
+  $("next").addEventListener("click", () => goTo(active + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") goTo(active + 1);
+    if (e.key === "ArrowLeft") goTo(active - 1);
+  });
+  track.tabIndex = 0;
+
+  // Effet holo : la carte s'incline et le reflet suit la souris (ordinateur uniquement)
+  const canTilt = matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function bindTilt() {
+    if (!canTilt) return;
+    slides.forEach(s => {
+      const card = s.querySelector(".card");
+      card.addEventListener("pointermove", e => {
+        if (!s.classList.contains("is-active")) return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.classList.add("is-tilting");
+        card.style.setProperty("--ry", `${(px - 0.5) * 22}deg`);
+        card.style.setProperty("--rx", `${(0.5 - py) * 22}deg`);
+        card.style.setProperty("--mx", `${px * 100}%`);
+        card.style.setProperty("--my", `${py * 100}%`);
+        card.style.setProperty("--o", "1");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        ["--rx", "--ry", "--mx", "--my", "--o"].forEach(p => card.style.removeProperty(p));
+      });
+    });
+  }
+
+  // Baisser / remonter le panneau
+  const panel = $("panel"), toggle = $("toggle");
+  toggle.addEventListener("click", () => {
+    const lowered = panel.classList.toggle("is-lowered");
+    toggle.setAttribute("aria-expanded", String(!lowered));
+    toggle.setAttribute("aria-label", lowered ? "Remonter le panneau sur la carte" : "Baisser le panneau pour voir toute la carte");
+  });
+
+  // Recherche : pas encore active
+  $("search-form").addEventListener("submit", e => {
+    e.preventDefault();
+    $("toast").hidden = false;
+  });
+
+  showForm(0);
+</script>
+</body>
+</html>

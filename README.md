@@ -4,7 +4,7 @@ Un site pour retrouver en un instant les **faiblesses et résistances** de n'imp
 
 Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **téléphone**.
 
-> Projet perso, non officiel. Pokémon © Nintendo / Game Freak / The Pokémon Company. Données : [PokéAPI](https://pokeapi.co).
+> Projet perso, non officiel. Pokémon © Nintendo / Game Freak / The Pokémon Company. Données : [PokéAPI](https://pokeapi.co). Cartes : [TCGdex](https://tcgdex.dev).
 
 ---
 
@@ -14,8 +14,8 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 |---|---|---|
 | 0 | Outils et installation | ✅ Fait, voir [docs/00-outils-et-installation.md](docs/00-outils-et-installation.md) |
 | 1 | Données + logique (types, recherche) | ✅ Fait, voir [docs/01-donnees-et-logique.md](docs/01-donnees-et-logique.md) |
-| 2 | Maquette du design | ⏳ Prochaine étape |
-| 3 | Recherche + fiche Pokémon (l'interface) | — |
+| 2 | Maquette du design | ✅ Fait, voir [docs/02-maquette-design.md](docs/02-maquette-design.md) |
+| 3 | Recherche + fiche Pokémon (l'interface) | ⏳ Prochaine étape |
 | 4 | Finitions (mode sombre, recherches récentes, lien partageable…) | — |
 | 5 | Mise en ligne | — |
 
@@ -42,6 +42,7 @@ Tape-les dans un terminal ouvert dans le dossier `D:\pokesite` :
 ```
 pokesite/
 ├── docs/                 ← les explications de chaque phase (à lire !)
+│   └── maquette/         ← la maquette du design (double-clic pour l'ouvrir)
 ├── scripts/
 │   └── build-data.mjs    ← télécharge et prépare les données Pokémon
 ├── src/                  ← le code du site
