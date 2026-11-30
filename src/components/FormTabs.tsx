@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { shortLabel, typeChange, type FormGroup } from "../lib/forms";
 import { TYPE_INFO, type TypeId } from "../lib/types";
 
@@ -27,14 +28,30 @@ export function FormTabs({ groups, active, onChange }: Props) {
     notes.push(`Comprend aussi ${others.join(", ")}, ${others.length > 1 ? "qui gardent" : "qui garde"} les mêmes types.`);
   }
 
+  // Au clavier, comme de vrais onglets : les flèches ← → passent à l'onglet voisin (et Début/Fin aux extrémités).
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    const last = groups.length - 1;
+    const next =
+      e.key === "ArrowRight" ? (active === last ? 0 : active + 1) :
+      e.key === "ArrowLeft" ? (active === 0 ? last : active - 1) :
+      e.key === "Home" ? 0 :
+      e.key === "End" ? last :
+      null;
+    if (next === null) return; // une autre touche : on ne fait rien
+    e.preventDefault();
+    onChange(next);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  }
+
   return (
     <section className="forms" aria-label="Formes">
-      <div className="forms-tabs" role="tablist">
+      <div className="forms-tabs" role="tablist" aria-label="Formes" onKeyDown={onKeyDown}>
         {groups.map((g, i) => (
           <button
             key={g.members[0].id}
             role="tab"
             aria-selected={i === active}
+            tabIndex={i === active ? 0 : -1} // Tab entre dans la liste sur l'onglet actif, les flèches font le reste
             onClick={() => onChange(i)}
           >
             {i === 0 ? base.fr : shortLabel(g.members[0], base)}

@@ -71,7 +71,7 @@ Le plus simple du projet, `TypeChip.tsx` :
 
 ```tsx
 export function TypeChip({ type, size = "md" }: Props) {
-  const info = TYPE_INFO[type];   // { fr: "Feu", color: "#f08a3c", ink: "#fff" }
+  const info = TYPE_INFO[type];   // { fr: "Feu", color: "#f08a3c", ink: "#432711" }
   return (
     <span className={`chip chip-${size}`} style={cssVars({ "--c": info.color, "--ink": info.ink })}>
       {info.fr}

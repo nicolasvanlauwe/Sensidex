@@ -173,12 +173,12 @@ C'est exactement ce que l'interface affichera.
 ### Les noms français et les couleurs (ligne 8)
 
 ```ts
-fire: { fr: "Feu", color: "#f08a3c", ink: "#fff" },
+fire: { fr: "Feu", color: "#f08a3c", ink: "#432711" },
 ```
 
 - `fr` : le nom affiché ;
 - `color` : la couleur du badge (code couleur **hexadécimal**, que tu peux choisir sur [ce site](https://htmlcolorcodes.com/fr/)) ;
-- `ink` : la couleur du texte sur le badge, blanche ou foncée pour rester **lisible**. Sur le jaune Électrik, du texte blanc serait illisible, donc le texte est foncé.
+- `ink` : la couleur du texte sur le badge, blanche ou foncée pour rester **lisible**. Sur le jaune Électrik, du texte blanc serait illisible, donc le texte est foncé. Depuis la phase 4c, un test vérifie la lisibilité des 18 types : voir [04c](04c-details.md).
 
 On ajustera ces couleurs ensemble à la phase design.
 

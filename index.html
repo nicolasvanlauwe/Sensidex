@@ -4,9 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Les faiblesses et résistances de n'importe quel Pokémon, en un instant." />
-    <meta name="theme-color" content="#eceef3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)" />
+    <!-- La couleur de la barre du navigateur sur téléphone (mise à jour avec le thème) -->
+    <meta name="theme-color" content="#eceef3" />
     <title>Sensidex</title>
+
+    <!-- Icônes : onglet du navigateur, écran d'accueil du téléphone, et fiche « application » -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- On prévient le navigateur qu'on contactera TCGdex : il prépare la connexion en avance -->
+    <link rel="preconnect" href="https://api.tcgdex.net" crossorigin />
+    <link rel="preconnect" href="https://assets.tcgdex.net" />
+
+    <!--
+      Clair ou sombre ? On choisit AVANT d'afficher la page, sinon elle clignoterait en blanc.
+      1. le choix fait avec le bouton soleil/lune (rangé dans le navigateur) ;
+      2. sinon, le réglage du téléphone ou de l'ordinateur.
+    -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("sensidex:theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#0d0f14" : "#eceef3";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

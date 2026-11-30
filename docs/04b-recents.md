@@ -177,4 +177,4 @@ Chaque forme de Motisma devient une entrée à part : la liste se remplit de Mot
 
 ---
 
-⬅️ Précédent : [Phase 4a, un lien pour chaque Pokémon](04a-liens.md) · ➡️ Suite : Phase 4c, les petits détails (à venir)
+⬅️ Précédent : [Phase 4a, un lien pour chaque Pokémon](04a-liens.md) · ➡️ Suite : [Phase 4c, les petits détails](04c-details.md)

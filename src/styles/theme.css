@@ -28,25 +28,27 @@
   color-scheme: light;
 }
 
-/* Mode sombre : on ne change que les couleurs, tout le reste suit automatiquement. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0f14;
-    --bg-2: #141720;
-    --surface: rgba(22, 25, 34, 0.78);
-    --surface-solid: #161922;
-    --fg: #eef0f5;
-    --muted: #9aa1b2;
-    --line: rgba(255, 255, 255, 0.08);
-    --field: rgba(255, 255, 255, 0.06);
-    --accent: #8090ff;
-    --glow-strength: 0.55;
-    --x4: #ff5a6e;
-    --x2: #ff9354;
-    --x05: #4cc68a;
-    --x025: #35a874;
-    --x0: #8b93a5;
-    --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
-    color-scheme: dark;
-  }
+/*
+  Mode sombre : on ne change que les couleurs, tout le reste suit automatiquement.
+  Il s'active quand la page porte data-theme="dark" (<html data-theme="dark">).
+  C'est le petit script d'index.html qui choisit au démarrage, puis le bouton soleil/lune.
+*/
+:root[data-theme="dark"] {
+  --bg: #0d0f14;
+  --bg-2: #141720;
+  --surface: rgba(22, 25, 34, 0.78);
+  --surface-solid: #161922;
+  --fg: #eef0f5;
+  --muted: #9aa1b2;
+  --line: rgba(255, 255, 255, 0.08);
+  --field: rgba(255, 255, 255, 0.06);
+  --accent: #8090ff;
+  --glow-strength: 0.55;
+  --x4: #ff5a6e;
+  --x2: #ff9354;
+  --x05: #4cc68a;
+  --x025: #35a874;
+  --x0: #8b93a5;
+  --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }

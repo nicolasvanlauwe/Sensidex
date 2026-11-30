@@ -1,0 +1,3 @@
+# Les moteurs de recherche (Google…) peuvent visiter tout le site.
+User-agent: *
+Allow: /

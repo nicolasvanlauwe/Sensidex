@@ -4,6 +4,7 @@ import { cssVars } from "./lib/css";
 import { SearchBar } from "./components/SearchBar";
 import { PokemonView } from "./components/PokemonView";
 import { Recents } from "./components/Recents";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { useUrlPokemon } from "./hooks/useUrlPokemon";
 import { useRecents } from "./hooks/useRecents";
 
@@ -36,6 +37,7 @@ export function App() {
             Sensidex
           </button>
           <SearchBar onSelect={select} />
+          <ThemeToggle />
         </header>
 
         {selected ? (

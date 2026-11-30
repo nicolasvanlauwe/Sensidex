@@ -6,24 +6,24 @@ export const TYPES = [
 export type TypeId = (typeof TYPES)[number];
 
 export const TYPE_INFO: Record<TypeId, { fr: string; color: string; ink: string }> = {
-  normal:   { fr: "Normal",   color: "#9a9da1", ink: "#fff" },
-  fire:     { fr: "Feu",      color: "#f08a3c", ink: "#fff" },
-  water:    { fr: "Eau",      color: "#3d8fe0", ink: "#fff" },
-  electric: { fr: "Électrik", color: "#f2c935", ink: "#3b2f00" },
-  grass:    { fr: "Plante",   color: "#4fb35a", ink: "#fff" },
-  ice:      { fr: "Glace",    color: "#5ccad0", ink: "#063a3d" },
+  normal:   { fr: "Normal",   color: "#9a9da1", ink: "#2b2c2d" },
+  fire:     { fr: "Feu",      color: "#f08a3c", ink: "#432711" },
+  water:    { fr: "Eau",      color: "#3d8fe0", ink: "#0b1a28" },
+  electric: { fr: "Électrik", color: "#f2c935", ink: "#44380f" },
+  grass:    { fr: "Plante",   color: "#4fb35a", ink: "#163219" },
+  ice:      { fr: "Glace",    color: "#5ccad0", ink: "#1a393a" },
   fighting: { fr: "Combat",   color: "#d33f61", ink: "#fff" },
-  poison:   { fr: "Poison",   color: "#a95ccb", ink: "#fff" },
-  ground:   { fr: "Sol",      color: "#d1773f", ink: "#fff" },
-  flying:   { fr: "Vol",      color: "#7f9fe0", ink: "#fff" },
-  psychic:  { fr: "Psy",      color: "#f2607a", ink: "#fff" },
-  bug:      { fr: "Insecte",  color: "#92b827", ink: "#fff" },
-  rock:     { fr: "Roche",    color: "#b8a66e", ink: "#fff" },
+  poison:   { fr: "Poison",   color: "#9a52c0", ink: "#fff" },
+  ground:   { fr: "Sol",      color: "#d1773f", ink: "#321d0f" },
+  flying:   { fr: "Vol",      color: "#7f9fe0", ink: "#242d3f" },
+  psychic:  { fr: "Psy",      color: "#f2607a", ink: "#3d181f" },
+  bug:      { fr: "Insecte",  color: "#92b827", ink: "#29340b" },
+  rock:     { fr: "Roche",    color: "#b8a66e", ink: "#342e1f" },
   ghost:    { fr: "Spectre",  color: "#5a62b0", ink: "#fff" },
   dragon:   { fr: "Dragon",   color: "#3a66d6", ink: "#fff" },
   dark:     { fr: "Ténèbres", color: "#5b5260", ink: "#fff" },
-  steel:    { fr: "Acier",    color: "#5a8fa3", ink: "#fff" },
-  fairy:    { fr: "Fée",      color: "#e486d8", ink: "#fff" },
+  steel:    { fr: "Acier",    color: "#5a8fa3", ink: "#121d21" },
+  fairy:    { fr: "Fée",      color: "#e486d8", ink: "#40263c" },
 };
 
 /** Efficacités non neutres : attaquant → défenseur → multiplicateur (génération 6+). */

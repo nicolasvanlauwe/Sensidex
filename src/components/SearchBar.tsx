@@ -53,7 +53,7 @@ export function SearchBar({ onSelect }: Props) {
         ref={inputRef}
         id="recherche"
         type="search"
-        placeholder="Rechercher un Pokémon…"
+        placeholder="Nom ou n°…"
         aria-label="Rechercher un Pokémon"
         autoComplete="off"
         autoCorrect="off"

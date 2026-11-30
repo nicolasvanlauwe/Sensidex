@@ -35,6 +35,10 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Requête** | Une demande envoyée à un serveur sur Internet (`fetch`), qui renvoie une réponse. |
 | **Cache** | Une copie gardée en mémoire pour ne pas redemander la même chose (ex : les cartes déjà téléchargées). |
 | **`localStorage`** | Un petit tiroir que le navigateur donne à chaque site pour ranger du texte, même après fermeture. Rien n'est envoyé sur Internet. |
+| **Manifest** | Le fichier `manifest.webmanifest` : nom, icônes et couleurs du site quand on l'ajoute à l'écran d'accueil du téléphone. |
+| **`robots.txt`** | Un fichier qui dit aux moteurs de recherche ce qu'ils ont le droit de visiter. |
+| **Preconnect** | Prévenir le navigateur qu'on contactera un serveur, pour qu'il prépare la connexion en avance. |
+| **Lighthouse** | L'outil de Google (dans Chrome, F12) qui note la vitesse, l'accessibilité et le référencement d'une page. |
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
 | **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |
@@ -53,6 +57,11 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **CSS** | Le langage de l'**apparence** : couleurs, tailles, positions, animations. |
 | **Variable CSS** | Une valeur nommée, comme `--bg: #eceef3;`, réutilisée avec `var(--bg)`. On la change à un seul endroit. |
 | **Media query** | Une règle CSS conditionnelle : `@media (prefers-color-scheme: dark)` = « si le téléphone est en mode sombre ». |
+| **Attribut `data-`** | Une information à nous, posée sur une balise : `<html data-theme="dark">`. En CSS : `[data-theme="dark"]` ; en JS : `element.dataset.theme`. |
+| **SVG** | Un format d'image fait de formes décrites en texte : net à toutes les tailles (icônes, logo). |
+| **Contraste** | L'écart de luminosité entre un texte et son fond. Il faut au moins 4,5 pour un texte normal (règle WCAG). |
+| **WCAG** | Les règles internationales d'accessibilité du web. |
+| **Favicon** | La petite icône du site dans l'onglet du navigateur. |
 | **Mode sombre** | Une version de la page avec un fond foncé, choisie automatiquement selon les réglages du téléphone. |
 | **Dégradé** | Un passage progressif d'une couleur à une autre (`linear-gradient`, `radial-gradient` en cercle). |
 | **Carrousel** | Une rangée d'éléments qu'on fait défiler sur le côté (ici, les cartes). |
@@ -85,6 +94,8 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Hook maison** | Un hook qu'on écrit soi-même pour ranger une logique (`useUrlPokemon`, `useCards`). |
 | **`setX((prev) => …)`** | Changer un état à partir de sa valeur précédente (`prev`). |
 | **Renvoyer `null`** | Un composant qui renvoie `null` n'affiche rien. |
+| **`aria-label`** | Un nom lu par les lecteurs d'écran, pour un bouton sans texte visible (le soleil/lune). |
+| **`tabIndex`** | Règle le passage avec la touche Tab : `-1` = sauté, `0` = dans l'ordre normal. |
 | **Accessibilité** | Rendre le site utilisable par tout le monde, y compris avec un lecteur d'écran ou au clavier. |
 
 ## Syntaxe TypeScript / JavaScript rencontrée
@@ -116,4 +127,5 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `[a, ...liste]` | Une nouvelle liste : `a`, puis tous les éléments de `liste` (les `...` les « déversent »). |
 | `liste.slice(0, 6)` | Les 6 premiers éléments de la liste. |
 | `JSON.stringify(x)` / `JSON.parse(texte)` | Transforme une valeur en texte JSON, et l'inverse. |
+| `it.each(liste)("%s …", (x) => …)` | Fabrique un test pour **chaque** élément de la liste (`%s` est remplacé par l'élément). |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |

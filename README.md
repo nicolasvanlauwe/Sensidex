@@ -20,8 +20,8 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 3c | Les talents qui changent les faiblesses (Lévitation…) | ✅ Fait, voir [docs/03c-talents.md](docs/03c-talents.md) |
 | 4a | Un lien pour chaque Pokémon (`/dracaufeu`) | ✅ Fait, voir [docs/04a-liens.md](docs/04a-liens.md) |
 | 4b | Les recherches récentes | ✅ Fait, voir [docs/04b-recents.md](docs/04b-recents.md) |
-| 4c | Petits détails (icône, bouton clair/sombre…) | ⏳ Prochaine étape |
-| 5 | Mise en ligne | — |
+| 4c | Petits détails (bouton clair/sombre, icônes, accessibilité) | ✅ Fait, voir [docs/04c-details.md](docs/04c-details.md) |
+| 5 | Mise en ligne | ⏳ Prochaine étape |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
 
@@ -50,6 +50,7 @@ pokesite/
 ├── scripts/
 │   └── build-data.mjs    ← télécharge et prépare les données Pokémon
 ├── index.html            ← la page de départ (presque vide, React remplit le reste)
+├── public/               ← copié tel quel sur le site : icônes, manifest, robots.txt
 ├── src/                  ← le code du site
 │   ├── main.tsx          ← allume React
 │   ├── App.tsx           ← le composant principal

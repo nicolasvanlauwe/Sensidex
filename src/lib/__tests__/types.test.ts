@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defenseProfile, effectiveness, TYPES } from "../types";
+import { defenseProfile, effectiveness, TYPES, TYPE_INFO } from "../types";
 import { POKEMON } from "../pokemon";
 
 describe("table des types", () => {
@@ -53,5 +53,26 @@ describe("données", () => {
 
   it("a des slugs uniques", () => {
     expect(new Set(POKEMON.map((p) => p.slug)).size).toBe(POKEMON.length);
+  });
+});
+
+// Lisibilité (règle WCAG) : le texte d'une pastille doit contraster d'au moins 4,5 avec son fond.
+const luminance = (hex: string) => {
+  const full = hex.length === 4 ? "#" + [...hex.slice(1)].map((c) => c + c).join("") : hex; // #fff → #ffffff
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(full.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+describe("lisibilité des pastilles de type", () => {
+  it.each(TYPES)("%s : le texte contraste assez avec le fond", (type) => {
+    const { color, ink } = TYPE_INFO[type];
+    expect(contrast(color, ink)).toBeGreaterThanOrEqual(4.5);
   });
 });
