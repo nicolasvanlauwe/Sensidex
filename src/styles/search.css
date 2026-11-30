@@ -27,6 +27,7 @@
 
 .search-icon {
   position: absolute;
+  z-index: 1; /* devant le champ : sinon Safari (iPhone) la dessine derrière et le flou du champ l'efface */
   left: 14px;
   top: 21px;
   transform: translateY(-50%);

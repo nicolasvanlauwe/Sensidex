@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardForGroup, groupIndexForCard, type Card } from "../cards";
+import { cardForGroup, groupIndexForCard, type Card, isDisplayable } from "../cards";
 import { formGroups } from "../forms";
 
 describe("ranger les cartes dans le bon onglet", () => {
@@ -52,5 +52,18 @@ describe("la carte d'un onglet", () => {
 
   it("renvoie null quand aucune carte ne correspond", () => {
     expect(cardForGroup(cards.slice(0, 1), formGroups(6), 1)).toBeNull();
+  });
+});
+
+describe("cartes affichables", () => {
+  const base = "https://assets.tcgdex.net/fr";
+  it("garde une carte normale", () => {
+    expect(isDisplayable({ id: "base1-43", name: "Abra", image: `${base}/base/base1/43` })).toBe(true);
+  });
+  it("écarte une carte sans image", () => {
+    expect(isDisplayable({ id: "dp2-69", name: "Abra" })).toBe(false);
+  });
+  it("écarte la série e-Card, dont les scans sont décalés", () => {
+    expect(isDisplayable({ id: "ecard1-93", name: "Abra", image: `${base}/ecard/ecard1/93` })).toBe(false);
   });
 });

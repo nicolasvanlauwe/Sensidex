@@ -13,6 +13,17 @@ const API = "https://api.tcgdex.net/v2/fr/cards";
 /** L'image en JPEG : un peu plus lourde que le WebP, mais lisible par tous les téléphones. */
 export const cardImage = (card: Card) => `${card.image}/high.jpg`;
 
+/**
+ * Séries dont les scans de TCGdex sont mal cadrés : la série e-Card (Expedition, Aquapolis, Skyridge, 2002-2003)
+ * a toutes ses images décalées (bord jaune trop large à gauche, bord droit coupé). On ne les montre pas.
+ */
+const BAD_SCAN_SERIES = ["/ecard/"];
+
+/** Une carte qu'on peut afficher : elle a un nom, une image, et l'image est bien cadrée. */
+export function isDisplayable(c: Partial<Card>): c is Card {
+  return Boolean(c.id && c.name && c.image) && !BAD_SCAN_SERIES.some((s) => c.image!.includes(s));
+}
+
 /** Mots qui signalent une forme particulière sur une carte. */
 const FORM_MARKERS = ["mega", "alola", "galar", "hisui", "paldea", "primo"];
 
@@ -60,7 +71,7 @@ const cache = new Map<number, Card[]>();
 /** Les cartes déjà en mémoire (ou undefined si on ne les a pas encore). */
 export const cachedCards = (dex: number) => cache.get(dex);
 
-/** Toutes les cartes d'un Pokémon qui ont une image, dans un ordre aléatoire. */
+/** Toutes les cartes affichables d'un Pokémon (voir isDisplayable), dans un ordre aléatoire. */
 export async function fetchCards(dex: number): Promise<Card[]> {
   const known = cache.get(dex);
   if (known) return known;
@@ -68,7 +79,7 @@ export async function fetchCards(dex: number): Promise<Card[]> {
     const res = await fetch(`${API}?dexId=eq:${dex}`);
     if (!res.ok) return [];
     const list: Partial<Card>[] = await res.json();
-    const cards = shuffle(list.filter((c): c is Card => Boolean(c.id && c.name && c.image)));
+    const cards = shuffle(list.filter(isDisplayable));
     cache.set(dex, cards);
     return cards;
   } catch {

@@ -251,6 +251,14 @@ Je l'ai vérifié en faisant échouer exprès les images dans Chrome : 2 échecs
 
 ---
 
+## 7 ter. Des cartes mal cadrées (la série e-Card)
+
+Sur une carte d'Abra, le bord jaune était énorme à gauche et coupé à droite. Le site n'y était pour rien : c'est **l'image elle-même**, chez TCGdex, qui est mal scannée. En affichant côte à côte une carte de chaque série, on a vu que **toute la série e-Card** (Expedition, Aquapolis, Skyridge, 2002-2003) a ce défaut, et aucune autre.
+
+La correction, dans `lib/cards.ts` : une fonction `isDisplayable` décide si une carte peut être affichée. Il lui faut un nom et une image, et l'image ne doit pas venir d'une série de la liste `BAD_SCAN_SERIES`. On reconnaît la série dans l'adresse de l'image : `…/fr/ecard/ecard1/93`. Si un jour une autre série pose problème, il suffira de l'ajouter à la liste.
+
+---
+
 ## 8. Les limites actuelles
 
 - **Carte au hasard** : on ne choisit pas la « meilleure » carte. Parfois, ce sera une carte toute simple de 1999.

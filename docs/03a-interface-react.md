@@ -193,6 +193,8 @@ onPointerDown={(e) => e.preventDefault()}  // « n'enlève pas le focus du champ
 >
 > La correction : on ne compte plus sur le focus. Un `useRef` nommé `pressingList` (ligne 19) retient « un doigt appuie sur la liste ». Tant que c'est vrai, `onBlur` (ligne 91) ne ferme pas la liste. Elle se ferme seulement après un choix, avec Échap, ou quand on touche **ailleurs** sur la page (un écouteur `pointerdown` sur toute la page, ligne 27). Si le doigt glisse pour faire défiler la liste, l'événement `pointercancel` remet `pressingList` à faux, car ce n'était pas un choix.
 >
+> **Autre bug iPhone : la loupe invisible.** Le champ a un effet de verre dépoli (`backdrop-filter: blur`) qui floute ce qu'il y a **derrière** lui. Safari dessinait la loupe derrière le champ, donc floutée au point de disparaître (Chrome, lui, la dessinait devant). `z-index: 1` sur `.search-icon` (`search.css`) la place explicitement au premier plan.
+>
 > `useRef` ressemble à `useState`, mais changer sa valeur (`.current`) ne redessine pas le composant. C'est parfait pour une information qui sert seulement dans les événements.
 
 **L'accessibilité** : les attributs `role="combobox"`, `role="listbox"`, `aria-selected`… ne changent rien à l'écran. Ils expliquent aux lecteurs d'écran (utilisés par les personnes aveugles) qu'il s'agit d'une recherche avec suggestions.
