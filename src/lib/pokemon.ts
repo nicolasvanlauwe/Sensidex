@@ -1,5 +1,6 @@
 import raw from "../data/pokemon.json";
 import type { TypeId } from "./types";
+import type { PokemonAbility } from "./abilities";
 
 export interface Pokemon {
   id: number;
@@ -13,9 +14,11 @@ export interface Pokemon {
   gen: number;
   alt?: 1;
   mega?: 1;
+  /** Seulement les talents qui changent les dégâts selon le type (voir lib/abilities.ts). */
+  abilities?: PokemonAbility[];
 }
 
-export const POKEMON = raw as Pokemon[];
+export const POKEMON = raw as unknown as Pokemon[];
 
 const bySlug = new Map(POKEMON.map((p) => [p.slug, p]));
 export const findBySlug = (slug: string) => bySlug.get(slug);

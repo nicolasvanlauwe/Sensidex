@@ -17,6 +17,7 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 2 | Maquette du design | ✅ Fait, voir [docs/02-maquette-design.md](docs/02-maquette-design.md) |
 | 3a | Recherche + fiche Pokémon (l'interface React) | ✅ Fait, voir [docs/03a-interface-react.md](docs/03a-interface-react.md) |
 | 3b | Les cartes Pokémon (TCGdex) | ✅ Fait, voir [docs/03b-cartes.md](docs/03b-cartes.md) |
+| 3c | Les talents qui changent les faiblesses (Lévitation…) | ✅ Fait, voir [docs/03c-talents.md](docs/03c-talents.md) |
 | 4 | Finitions (recherches récentes, lien partageable…) | ⏳ Prochaine étape |
 | 5 | Mise en ligne | — |
 
@@ -58,6 +59,7 @@ pokesite/
 │   │   ├── search.ts     ← la recherche intelligente
 │   │   ├── forms.ts      ← le regroupement des formes en onglets
 │   │   ├── cards.ts      ← les cartes : téléchargement (TCGdex) et rangement par onglet
+│   │   ├── abilities.ts  ← les talents qui changent les dégâts (Lévitation, Absorbe-Eau…)
 │   │   └── __tests__/    ← les tests automatiques
 │   ├── components/       ← les morceaux d'interface (recherche, fiche, panneau…)
 │   └── styles/           ← le design (theme.css = toutes les couleurs)

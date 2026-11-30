@@ -293,4 +293,4 @@ it("Miaouss de Galar a son onglet", () => {
 
 ---
 
-⬅️ Précédent : [Phase 3a, l'interface React](03a-interface-react.md) · ➡️ Suite : Phase 4, finitions (à venir)
+⬅️ Précédent : [Phase 3a, l'interface React](03a-interface-react.md) · ➡️ Suite : [Phase 3c, les talents](03c-talents.md)

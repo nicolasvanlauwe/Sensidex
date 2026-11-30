@@ -245,6 +245,8 @@ const profile = defenseProfile(types);   // la fonction de la phase 1 !
 
 On parcourt les lignes (×4, ×2, ×½, ×¼, ×0), on ignore celles qui sont vides, et on affiche les pastilles. C'est là qu'on récolte le fruit de la phase 1 : la logique était prête et testée, il n'y avait plus qu'à l'afficher.
 
+> ℹ️ Depuis la phase 3c, le panneau utilise `defenseMap` (de `lib/abilities.ts`) pour tenir compte des **talents**. Le principe reste le même : voir [03c](03c-talents.md).
+
 ---
 
 ## 8. Les images de secours (`FallbackImg.tsx`)
@@ -294,15 +296,9 @@ On pose les variables CSS `--glow` et `--glow-2` sur la boîte qui contient tout
 
 Lance `npm run dev` et garde la page ouverte à côté de VS Code.
 
-**Exercice 1 : les suggestions de l'accueil (facile)**
+**Exercice 1 : le titre de l'accueil (facile)**
 
-Dans `App.tsx` ligne 10, la liste `SUGGESTIONS` contient des noms anglais en minuscules (les « slugs »). Remplace `"gengar"` par `"lucario"`. Enregistre et regarde l'accueil.
-
-<details>
-<summary>Où trouver le slug d'un Pokémon ?</summary>
-
-Dans `src/data/pokemon.json`, cherche son nom français (`Ctrl+F`) : le slug est juste à côté, par exemple `"slug":"lucario","fr":"Lucario"`.
-</details>
+Dans `App.tsx`, trouve le titre `Qu'est-ce qui fait mal à ton Pokémon ?` et remplace-le par la phrase de ton choix. Enregistre : la page se met à jour toute seule, sans recharger.
 
 **Exercice 2 : changer un texte (facile)**
 

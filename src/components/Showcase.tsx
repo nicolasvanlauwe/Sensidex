@@ -52,6 +52,7 @@ export function Showcase({ pokemon, groups, groupIndex }: Props) {
 
       <WeaknessPanel
         types={pokemon.types}
+        abilities={pokemon.abilities}
         className={card || loading ? `over-card${lowered ? " is-lowered" : ""}` : "over-art"}
         header={card && (
           <div className="card-info">

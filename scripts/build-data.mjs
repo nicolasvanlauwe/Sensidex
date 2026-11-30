@@ -8,9 +8,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache", "csv");
 const OUT = join(ROOT, "src", "data", "pokemon.json");
 const BASE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv";
-const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types"];
+const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types", "pokemon_abilities", "abilities"];
 const LANG = { fr: "5", en: "9" };
 const refresh = process.argv.includes("--refresh");
+
+// Les talents qui changent les dégâts selon le type. On ne garde que ceux-là pour que le fichier reste léger.
+// ⚠️ Doit correspondre à la liste ABILITIES de src/lib/abilities.ts (un test le vérifie).
+const USEFUL_ABILITIES = new Set([
+  "levitate", "water-absorb", "storm-drain", "dry-skin", "volt-absorb", "lightning-rod", "motor-drive",
+  "flash-fire", "well-baked-body", "sap-sipper", "earth-eater", "wonder-guard", "thick-fat", "heatproof",
+  "water-bubble", "purifying-salt", "fluffy", "filter", "solid-rock", "prism-armor",
+]);
 
 // Formes purement cosmétiques ou redondantes (appliqué uniquement aux formes non par défaut).
 const SKIP = new RegExp(
@@ -61,7 +69,8 @@ async function load(name) {
 }
 
 await mkdir(CACHE, { recursive: true });
-const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types] = await Promise.all(FILES.map(load));
+const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types, pokemonAbilities, abilities] =
+  await Promise.all(FILES.map(load));
 
 const typeById = Object.fromEntries(types.map((t) => [t.id, t.identifier]));
 const genBySpecies = Object.fromEntries(species.map((s) => [s.id, Number(s.generation_id)]));
@@ -75,6 +84,13 @@ for (const r of speciesNames) {
 
 const typesByPokemon = {};
 for (const r of pokemonTypes) (typesByPokemon[r.pokemon_id] ??= [])[Number(r.slot) - 1] = typeById[r.type_id];
+
+// Talents : numéro de talent → identifiant (« 26 » → « levitate »), puis la liste des talents de chaque Pokémon.
+const abilityById = Object.fromEntries(abilities.map((a) => [a.id, a.identifier]));
+const abilitiesByPokemon = {};
+for (const r of pokemonAbilities) {
+  (abilitiesByPokemon[r.pokemon_id] ??= []).push({ id: abilityById[r.ability_id], hidden: r.is_hidden === "1" });
+}
 
 const defaultFormByPokemon = {};
 for (const f of forms) if (f.is_default === "1") defaultFormByPokemon[f.pokemon_id] = f;
@@ -107,6 +123,18 @@ for (const p of pokemon) {
   entry.gen = genBySpecies[p.species_id];
   if (!isDefault) entry.alt = 1;
   if (form?.is_mega === "1") entry.mega = 1;
+
+  // Talents utiles. « only » = c'est le seul talent possible de ce Pokémon (donc toujours actif).
+  const all = abilitiesByPokemon[p.id] ?? [];
+  const distinct = new Set(all.map((a) => a.id));
+  const useful = all.filter((a) => USEFUL_ABILITIES.has(a.id));
+  if (useful.length) {
+    entry.abilities = useful.map((a) => ({
+      id: a.id,
+      ...(a.hidden ? { hidden: 1 } : {}),
+      ...(distinct.size === 1 ? { only: 1 } : {}),
+    }));
+  }
 
   // Évite les doublons stricts (même nom FR + même forme + mêmes types).
   const key = `${entry.fr}|${entry.frForm ?? ""}|${entry.types.join("/")}`;

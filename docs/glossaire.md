@@ -35,6 +35,8 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Requête** | Une demande envoyée à un serveur sur Internet (`fetch`), qui renvoie une réponse. |
 | **Cache** | Une copie gardée en mémoire pour ne pas redemander la même chose (ex : les cartes déjà téléchargées). |
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
+| **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
+| **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |
 | **Slug** | Un identifiant lisible, sans espace ni accent : `charizard-mega-x`. Pratique dans les adresses web. |
 | **Normaliser** | Mettre un texte sous une forme standard pour comparer facilement (minuscules, sans accents). |
 | **Distance d'édition** | Le nombre minimum de corrections pour passer d'un mot à un autre. Sert à tolérer les fautes de frappe. |

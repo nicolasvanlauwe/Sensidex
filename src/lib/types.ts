@@ -67,8 +67,9 @@ export function defenseProfile(defTypes: readonly TypeId[]): Record<Multiplier, 
   return groups;
 }
 
+/** 0.5 → « ½ », 0.25 → « ¼ », 1.5 → « 1,5 » (virgule à la française). */
 export function formatMultiplier(m: number): string {
   if (m === 0.5) return "½";
   if (m === 0.25) return "¼";
-  return String(m);
+  return String(m).replace(".", ",");
 }
