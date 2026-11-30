@@ -19,8 +19,8 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 3b | Les cartes Pokémon (TCGdex) | ✅ Fait, voir [docs/03b-cartes.md](docs/03b-cartes.md) |
 | 3c | Les talents qui changent les faiblesses (Lévitation…) | ✅ Fait, voir [docs/03c-talents.md](docs/03c-talents.md) |
 | 4a | Un lien pour chaque Pokémon (`/dracaufeu`) | ✅ Fait, voir [docs/04a-liens.md](docs/04a-liens.md) |
-| 4b | Les recherches récentes | ⏳ Prochaine étape |
-| 4c | Petits détails (icône, bouton clair/sombre…) | — |
+| 4b | Les recherches récentes | ✅ Fait, voir [docs/04b-recents.md](docs/04b-recents.md) |
+| 4c | Petits détails (icône, bouton clair/sombre…) | ⏳ Prochaine étape |
 | 5 | Mise en ligne | — |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
@@ -63,8 +63,9 @@ pokesite/
 │   │   ├── cards.ts      ← les cartes : téléchargement (TCGdex) et rangement par onglet
 │   │   ├── abilities.ts  ← les talents qui changent les dégâts (Lévitation, Absorbe-Eau…)
 │   │   ├── url.ts        ← les adresses des Pokémon (« Méga-Dracaufeu X » → /mega-dracaufeu-x)
+│   │   ├── recents.ts    ← les derniers Pokémon consultés (rangés dans le navigateur)
 │   │   └── __tests__/    ← les tests automatiques
-│   ├── hooks/            ← les hooks maison (useUrlPokemon : le Pokémon lu dans l'adresse)
+│   ├── hooks/            ← les hooks maison (useUrlPokemon : le Pokémon lu dans l'adresse, useRecents)
 │   ├── components/       ← les morceaux d'interface (recherche, fiche, panneau…)
 │   └── styles/           ← le design (theme.css = toutes les couleurs)
 ├── package.json          ← la fiche d'identité du projet

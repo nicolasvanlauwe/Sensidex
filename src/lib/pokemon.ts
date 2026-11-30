@@ -39,4 +39,10 @@ export const spriteUrls = (p: Pokemon) => [
   `${SPRITES}/other/home/${p.id}.png`,
 ];
 
+/** Petite icône bien cadrée (images de Pokémon HOME) : toutes les icônes ont la même taille. */
+export const iconUrls = (p: Pokemon) => [
+  `${SPRITES}/other/home/${p.id}.png`,
+  `${SPRITES}/${p.id}.png`,
+];
+
 export const dexLabel = (n: number) => `#${String(n).padStart(4, "0")}`;

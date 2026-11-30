@@ -106,6 +106,41 @@ img { max-width: 100%; }
 }
 .welcome p { margin: 0; color: var(--muted); max-width: 34ch; }
 
+/* Les derniers Pokémon consultés */
+.recents { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.recents-head { display: flex; align-items: center; justify-content: space-between; }
+.recents-head .section-label { margin: 0; }
+.recents-clear {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recents-clear:hover { color: var(--fg); }
+.recents-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.recent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.recent:hover { border-color: var(--c); }
+.recent:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.recent-sprite { width: 30px; height: 30px; object-fit: contain; }
+
 footer {
   font-size: 0.72rem;
   color: var(--muted);

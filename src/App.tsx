@@ -3,11 +3,15 @@ import { TYPE_INFO } from "./lib/types";
 import { cssVars } from "./lib/css";
 import { SearchBar } from "./components/SearchBar";
 import { PokemonView } from "./components/PokemonView";
+import { Recents } from "./components/Recents";
 import { useUrlPokemon } from "./hooks/useUrlPokemon";
+import { useRecents } from "./hooks/useRecents";
 
 export function App() {
   // Le Pokémon affiché, lu dans l'adresse (« /dracaufeu »). « null » = l'accueil.
   const [selected, go] = useUrlPokemon();
+  // Les derniers Pokémon consultés (le Pokémon affiché y est ajouté automatiquement).
+  const [recents, clearRecents] = useRecents(selected);
 
   function select(p: Pokemon) {
     go(p);
@@ -40,6 +44,7 @@ export function App() {
           <section className="welcome">
             <h1>Qu'est-ce qui fait mal à ton Pokémon ?</h1>
             <p>Tape son nom ou son numéro dans la barre de recherche. Les fautes de frappe sont permises.</p>
+            <Recents recents={recents} onSelect={select} onClear={clearRecents} />
           </section>
         )}
 

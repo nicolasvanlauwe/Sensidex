@@ -219,4 +219,4 @@ Chaque clic sur un onglet ajoute maintenant une étape dans l'historique : il fa
 
 ---
 
-⬅️ Précédent : [Phase 3c, les talents](03c-talents.md) · ➡️ Suite : Phase 4b, les recherches récentes (à venir)
+⬅️ Précédent : [Phase 3c, les talents](03c-talents.md) · ➡️ Suite : [Phase 4b, les recherches récentes](04b-recents.md)

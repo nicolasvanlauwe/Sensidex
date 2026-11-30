@@ -34,6 +34,7 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **JSON** | Un format texte pour stocker des données structurées : `{ "nom": "Pikachu", "types": ["electric"] }`. |
 | **Requête** | Une demande envoyée à un serveur sur Internet (`fetch`), qui renvoie une réponse. |
 | **Cache** | Une copie gardée en mémoire pour ne pas redemander la même chose (ex : les cartes déjà téléchargées). |
+| **`localStorage`** | Un petit tiroir que le navigateur donne à chaque site pour ranger du texte, même après fermeture. Rien n'est envoyé sur Internet. |
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
 | **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |
@@ -82,6 +83,8 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **`pushState` / `replaceState`** | Changent l'adresse sans recharger la page : `push` ajoute une étape à l'historique, `replace` remplace l'étape actuelle. |
 | **`popstate`** | L'événement déclenché quand on appuie sur retour ou suivant. |
 | **Hook maison** | Un hook qu'on écrit soi-même pour ranger une logique (`useUrlPokemon`, `useCards`). |
+| **`setX((prev) => …)`** | Changer un état à partir de sa valeur précédente (`prev`). |
+| **Renvoyer `null`** | Un composant qui renvoie `null` n'affiche rien. |
 | **Accessibilité** | Rendre le site utilisable par tout le monde, y compris avec un lecteur d'écran ou au clavier. |
 
 ## Syntaxe TypeScript / JavaScript rencontrée
@@ -110,4 +113,7 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `/[^a-z0-9]+/g` | Une **expression régulière** : un motif de texte à chercher (ici : tout ce qui n'est ni lettre ni chiffre, partout). |
 | `null` / `undefined` | Deux façons de dire « rien ». |
 | `new Set(liste)` | Une collection **sans doublons**. |
+| `[a, ...liste]` | Une nouvelle liste : `a`, puis tous les éléments de `liste` (les `...` les « déversent »). |
+| `liste.slice(0, 6)` | Les 6 premiers éléments de la liste. |
+| `JSON.stringify(x)` / `JSON.parse(texte)` | Transforme une valeur en texte JSON, et l'inverse. |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |
