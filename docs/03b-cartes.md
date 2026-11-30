@@ -193,13 +193,15 @@ Dans `PokemonView.tsx`, `<Showcase key={shown.id} … />` : en changeant de Pok�
 C'est la carte de la maquette, traduite en React. Deux couches transparentes sont posées sur l'image (`::before` = arc-en-ciel, `::after` = reflet blanc), placées selon les variables CSS `--mx` et `--my`.
 
 - **Sur ordinateur**, la fonction `onPointerMove` calcule où est la souris sur la carte (de 0 à 1) et règle ces variables. La carte s'incline et le reflet suit. Quand la souris s'en va, `onPointerLeave` remet tout droit.
-- **Sur téléphone**, il n'y a pas de souris : le reflet balaie la carte tout seul grâce à une animation (`cards.css`, ligne 76).
+- **Sur téléphone**, il n'y a pas de souris : le reflet balaie la carte tout seul grâce à une animation (`cards.css`, ligne 92). La carte ne s'incline pas : pas de 3D sur téléphone (voir la section 7 bis).
 
 ```tsx
 el.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);  // x = 0 → -11°, x = 1 → +11°
 ```
 
 Le `perspective: 900px` du cadre (`.card-frame`) est indispensable : sans lui, la rotation 3D paraîtrait plate.
+
+Pendant que l'image arrive, la carte porte la classe `is-loading` : l'image reste invisible et la carte « respire » (la même animation que l'emplacement de chargement). Quand l'image est arrivée, `onLoad` passe `loaded` à `true` et l'image apparaît en fondu.
 
 ---
 
@@ -226,6 +228,26 @@ grid-template-columns: minmax(0, 1fr);
 Ça veut dire : « une colonne qui prend la place disponible (`1fr`), mais qui a le droit de rétrécir jusqu'à 0 ». Le carrousel reste alors à la largeur de l'écran, et c'est lui qui défile à l'intérieur.
 
 C'est l'un des pièges CSS les plus courants. Retiens-le : **un élément qui défile horizontalement, placé dans une grille ou un flex, a souvent besoin de `minmax(0, 1fr)` ou de `min-width: 0`.**
+
+---
+
+## 7 bis. Des cartes qui disparaissent sur téléphone (correction après la mise en ligne)
+
+Sur téléphone, certaines cartes ne s'affichaient pas, de temps en temps. J'ai d'abord vérifié les images chez TCGdex : aucune n'était cassée sur 212 essais. Le problème venait du **CSS**. La carte combinait trois choses connues pour faire disparaître des éléments sur les navigateurs mobiles (surtout Safari sur iPhone) :
+
+1. une **transformation 3D**, même au repos (`rotateX(0) rotateY(0)` dans un cadre avec `perspective`) ;
+2. un **masque** (`-webkit-mask-image`), une ancienne astuce pour garder les coins arrondis sur Safari ;
+3. une **animation** de reflet qui tourne en continu.
+
+Les corrections dans `cards.css` :
+
+- sur écran tactile (`@media (hover: none)`), plus de 3D (`transform: none`, `perspective: none`) : de toute façon, on ne peut pas incliner la carte au doigt ;
+- plus de masque : c'est l'image elle-même qui a les coins arrondis (`border-radius: inherit`) ;
+- `isolation: isolate` garde les reflets à l'intérieur de la carte.
+
+Et un **plan B** au cas où une image ne se charge vraiment pas (`Showcase.tsx`) : l'événement `onError` de l'image ajoute la carte à une liste `broken`, et le site prend la carte suivante de l'onglet. Après 3 échecs, TCGdex a sans doute un souci : on affiche l'illustration.
+
+Je l'ai vérifié en faisant échouer exprès les images dans Chrome : 2 échecs → une autre carte s'affiche ; tout en panne → l'illustration, après 3 essais.
 
 ---
 

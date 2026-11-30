@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cardImage, type Card } from "../lib/cards";
 
 // Survol possible (souris) et animations autorisées ? Alors la carte s'incline sous la souris.
@@ -6,8 +7,17 @@ const canTilt =
   window.matchMedia("(hover: hover)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+interface Props {
+  card: Card;
+  /** Appelée si l'image ne se charge pas (Showcase essaie alors une autre carte). */
+  onError: () => void;
+}
+
 /** Une carte Pokémon avec l'effet holographique. */
-export function PokemonCard({ card }: { card: Card }) {
+export function PokemonCard({ card, onError }: Props) {
+  // L'image est-elle arrivée ? En attendant, la carte « respire » au lieu d'être un cadre vide.
+  const [loaded, setLoaded] = useState(false);
+
   // Effet holo : on règle des variables CSS selon la position de la souris sur la carte.
   function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!canTilt) return;
@@ -32,8 +42,16 @@ export function PokemonCard({ card }: { card: Card }) {
 
   return (
     <div className="card-frame">
-      <div className="card" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
-        <img src={cardImage(card)} alt={`Carte ${card.name}`} width={600} height={825} draggable={false} />
+      <div className={`card${loaded ? "" : " is-loading"}`} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
+        <img
+          src={cardImage(card)}
+          alt={`Carte ${card.name}`}
+          width={600}
+          height={825}
+          draggable={false}
+          onLoad={() => setLoaded(true)}
+          onError={onError}
+        />
       </div>
     </div>
   );

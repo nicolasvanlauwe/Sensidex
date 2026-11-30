@@ -44,35 +44,37 @@ export function SearchBar({ onSelect }: Props) {
 
   return (
     <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
-      <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
-      <input
-        ref={inputRef}
-        id="recherche"
-        type="search"
-        placeholder="Nom ou n°…"
-        aria-label="Rechercher un Pokémon"
-        autoComplete="off"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="search"
-        role="combobox"
-        aria-expanded={showList}
-        aria-controls={listId}
-        aria-activedescendant={showList ? `${listId}-${highlight}` : undefined}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setHighlight(0);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onKeyDown={onKeyDown}
-      />
+      <span className="search-field">
+        <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          ref={inputRef}
+          id="recherche"
+          type="search"
+          placeholder="Nom ou n°…"
+          aria-label="Rechercher un Pokémon"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          role="combobox"
+          aria-expanded={showList}
+          aria-controls={listId}
+          aria-activedescendant={showList ? `${listId}-${highlight}` : undefined}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setHighlight(0);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+          onKeyDown={onKeyDown}
+        />
+      </span>
 
       {showList && (
         <ul className="suggestions" id={listId} role="listbox">

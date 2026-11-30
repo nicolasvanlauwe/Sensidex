@@ -34,14 +34,18 @@ function useCards(dex: number): Card[] | null {
 export function Showcase({ pokemon, groups, groupIndex }: Props) {
   const allCards = useCards(pokemon.dex);
   const loading = allCards === null;
-  const card = allCards ? cardForGroup(allCards, groups, groupIndex) : null;
+  // Les cartes dont l'image n'a pas pu se charger : on les écarte et on passe à la suivante.
+  // Après 3 échecs, TCGdex a sans doute un souci : on abandonne et on montre l'illustration.
+  const [broken, setBroken] = useState<string[]>([]);
+  const usable = allCards?.filter((c) => !broken.includes(c.id)) ?? null;
+  const card = usable && broken.length < 3 ? cardForGroup(usable, groups, groupIndex) : null;
   const [lowered, setLowered] = useState(false);
 
   return (
     <>
       <div className="stage">
         {card ? (
-          <PokemonCard card={card} />
+          <PokemonCard key={card.id} card={card} onError={() => setBroken((b) => [...b, card.id])} />
         ) : loading ? (
           <div className="card-placeholder" aria-label="Chargement de la carte" />
         ) : (

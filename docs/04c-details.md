@@ -110,6 +110,12 @@ Un test vérifie désormais les 18 types (`types.test.ts`). `it.each(TYPES)` fab
 
 **5. Le texte de la recherche coupé.** Avec le nouveau bouton, « Rechercher un Pokémon… » ne tenait plus sur un petit téléphone. Il devient « Nom ou n°… ». Le nom donné aux lecteurs d'écran (`aria-label`) reste « Rechercher un Pokémon ».
 
+**6. Correction après coup : la liste de suggestions décalée.** Tu l'as remarqué sur ton téléphone après la mise en ligne. La liste était placée par rapport au **champ** de recherche : `right: 0` (collée à son bord droit) et une largeur égale à celle de l'écran. Ça marchait tant que le champ allait jusqu'au bord droit de l'écran. En ajoutant le bouton soleil/lune à sa droite, le bord droit du champ s'est déplacé de 54 px, et la liste avec : elle dépassait à gauche de l'écran.
+
+La correction (`search.css`) : la liste se place maintenant par rapport à l'**en-tête entier** (`.top`), avec `left: 0; right: 0`. Un élément en `position: absolute` se place par rapport au premier parent qui a une `position` (ici `.top`, en `position: relative`). Le formulaire n'en a plus, et la loupe est rangée dans un nouveau `<span className="search-field">`. Résultat : la liste fait toujours la largeur de l'en-tête, quels que soient les boutons qu'on ajoute autour du champ.
+
+La leçon : en ajoutant un élément, il faut revérifier ce qui était placé « à côté ». Les outils d'audit ne l'avaient pas vu, parce que la liste n'apparaît que quand on tape quelque chose.
+
 ### Les notes finales (simulation d'un téléphone en 4G lente)
 
 | | Accueil | Fiche Archéodong |

@@ -1,6 +1,11 @@
 /* La barre de recherche et sa liste de suggestions. */
 
-.search { flex: 1; min-width: 0; position: relative; }
+/*
+  La liste de suggestions se place par rapport à l'en-tête entier (.top, dans base.css), pas par
+  rapport au champ : elle prend toute la largeur, quels que soient les boutons autour du champ.
+*/
+.search { flex: 1; min-width: 0; }
+.search-field { position: relative; display: block; } /* repère pour placer la loupe */
 
 .search input {
   width: 100%;
@@ -32,9 +37,8 @@
 .suggestions {
   position: absolute;
   top: calc(100% + 8px);
-  /* La liste prend toute la largeur de l'en-tête, même si le champ est plus étroit */
+  left: 0;
   right: 0;
-  width: min(calc(100vw - 32px), 428px);
   margin: 0;
   padding: 6px;
   list-style: none;
