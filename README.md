@@ -24,7 +24,7 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 4b | Les recherches récentes | ✅ Fait, voir [docs/04b-recents.md](docs/04b-recents.md) |
 | 4c | Petits détails (bouton clair/sombre, icônes, accessibilité) | ✅ Fait, voir [docs/04c-details.md](docs/04c-details.md) |
 | 5 | Mise en ligne (Vercel, à chaque `git push`) | ✅ Fait, voir [docs/05-mise-en-ligne.md](docs/05-mise-en-ligne.md) |
-| 6 | Les statistiques (base + niveau 50) | ✅ Fait, voir [docs/06-statistiques.md](docs/06-statistiques.md) |
+| 6 | Les statistiques de base, un onglet par forme | ✅ Fait, voir [docs/06-statistiques.md](docs/06-statistiques.md) |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
 
@@ -69,7 +69,7 @@ pokesite/
 │   │   ├── abilities.ts  ← les talents qui changent les dégâts (Lévitation, Absorbe-Eau…)
 │   │   ├── url.ts        ← les adresses des Pokémon (« Méga-Dracaufeu X » → /mega-dracaufeu-x)
 │   │   ├── recents.ts    ← les derniers Pokémon consultés (rangés dans le navigateur)
-│   │   ├── stats.ts      ← les statistiques et leur calcul au niveau 50
+│   │   ├── stats.ts      ← les statistiques de base (total, couleur des barres)
 │   │   └── __tests__/    ← les tests automatiques
 │   ├── hooks/            ← les hooks maison (useUrlPokemon : le Pokémon lu dans l'adresse, useRecents)
 │   ├── components/       ← les morceaux d'interface (recherche, fiche, panneau…)

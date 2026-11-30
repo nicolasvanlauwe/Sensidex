@@ -2,8 +2,9 @@ import { POKEMON, type Pokemon } from "./pokemon";
 import type { TypeId } from "./types";
 
 /**
- * Un groupe = toutes les formes d'un Pokémon qui ont exactement les mêmes types,
- * donc exactement les mêmes faiblesses. Sur le site, un groupe = un onglet.
+ * Un groupe = les formes d'un Pokémon identiques en combat : mêmes types (donc mêmes faiblesses)
+ * ET mêmes stats. Sur le site, un groupe = un onglet.
+ * Méga-Alakazam garde le type Psy, mais ses stats changent : il a donc son propre onglet.
  */
 export interface FormGroup {
   types: TypeId[];
@@ -25,11 +26,11 @@ for (const list of byDex.values()) {
 /** « Feu + Vol » et « Vol + Feu » donnent les mêmes faiblesses : on trie pour comparer. */
 const typeKey = (types: readonly TypeId[]) => [...types].sort().join("+");
 
-/** Les onglets d'un Pokémon : un par combinaison de types, la forme de base en premier. */
+/** Les onglets d'un Pokémon : un par combinaison de types et de stats, la forme de base en premier. */
 export function formGroups(dex: number): FormGroup[] {
   const groups = new Map<string, FormGroup>();
   for (const p of byDex.get(dex) ?? []) {
-    const key = typeKey(p.types);
+    const key = `${typeKey(p.types)}|${p.stats.join()}`; // ex : « psychic|55,50,45,135,95,120 »
     const group = groups.get(key) ?? { types: p.types, members: [] };
     group.members.push(p);
     groups.set(key, group);
@@ -73,7 +74,7 @@ export function typeChange(baseTypes: readonly TypeId[], formTypes: readonly Typ
 
 /**
  * La forme qui représente l'onglet de ce Pokémon (la 1re de son groupe).
- * « Méga-Dracaufeu Y » → « Dracaufeu » (mêmes types, même onglet) ; « Méga-Dracaufeu X » → lui-même.
+ * « Keldeo Décidé » → « Keldeo Normal » (identiques en combat, même onglet) ; « Méga-Alakazam » → lui-même.
  */
 export function tabLeader(p: Pokemon): Pokemon {
   const groups = formGroups(p.dex);

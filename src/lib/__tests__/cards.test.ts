@@ -3,14 +3,24 @@ import { cardForGroup, groupIndexForCard, type Card, isDisplayable } from "../ca
 import { formGroups } from "../forms";
 
 describe("ranger les cartes dans le bon onglet", () => {
-  const dracaufeu = formGroups(6); // 0 = Dracaufeu (+ Méga Y), 1 = Méga X
+  const dracaufeu = formGroups(6); // 0 = Dracaufeu, 1 = Méga X, 2 = Méga Y
 
   it("Dracaufeu", () => {
     expect(groupIndexForCard("Dracaufeu ex", dracaufeu)).toBe(0);
     expect(groupIndexForCard("Dracaufeu VMAX", dracaufeu)).toBe(0);
     expect(groupIndexForCard("Dracaufeu de Blaine", dracaufeu)).toBe(0);
     expect(groupIndexForCard("Méga-Dracaufeu X-ex", dracaufeu)).toBe(1);
-    expect(groupIndexForCard("Méga-Dracaufeu Y-ex", dracaufeu)).toBe(0); // mêmes types que la base
+    expect(groupIndexForCard("Méga-Dracaufeu Y-ex", dracaufeu)).toBe(2);
+  });
+
+  it("les cartes « M-… EX » de l'époque XY sont des Méga", () => {
+    expect(groupIndexForCard("M-Alakazam EX", formGroups(65))).toBe(1);
+    // Méga-Dracaufeu X ou Y ? Le nom ne le dit pas : on écarte la carte plutôt que de se tromper.
+    expect(groupIndexForCard("M-Dracaufeu-EX", dracaufeu)).toBe(-1);
+  });
+
+  it("M. Mime n'est pas une Méga !", () => {
+    expect(groupIndexForCard("M. Mime", formGroups(122))).toBe(0);
   });
 
   it("Goupix : les deux sortes d'apostrophes", () => {

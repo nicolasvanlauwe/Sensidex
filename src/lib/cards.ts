@@ -36,7 +36,11 @@ const words = (s: string) => ` ${normalize(s)} `;
  * plutôt que de risquer un « Tauros de Paldea » sur l'onglet du Tauros normal.
  */
 export function groupIndexForCard(cardName: string, groups: FormGroup[]): number {
-  const name = words(cardName);
+  const base = words(groups[0].members[0].fr);
+  let name = words(cardName);
+  // Les cartes Méga de l'époque XY s'appellent « M-Alakazam EX » : ce « M » veut dire « Méga ».
+  // Sauf pour les Pokémon dont le nom commence vraiment par M (« M. Mime »).
+  if (!base.startsWith(" m ")) name = name.replace(/^ m /, " mega ");
 
   // 1. On cherche le nom d'une forme alternative dans le nom de la carte,
   //    en testant les noms les plus longs d'abord (« Méga-Dracaufeu X » avant « Dracaufeu »).
@@ -48,7 +52,6 @@ export function groupIndexForCard(cardName: string, groups: FormGroup[]): number
   }
 
   // 2. Aucune forme reconnue, mais la carte parle de Méga, d'Alola… ? On l'écarte.
-  const base = words(groups[0].members[0].fr);
   if (FORM_MARKERS.some((m) => name.includes(` ${m} `) && !base.includes(` ${m} `))) return -1;
 
   // 3. Sinon, c'est la forme de base.

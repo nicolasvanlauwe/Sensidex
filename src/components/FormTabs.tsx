@@ -10,6 +10,9 @@ interface Props {
 
 const names = (types: TypeId[]) => types.map((t) => TYPE_INFO[t].fr).join(" et ");
 
+/** « que Dracaufeu » mais « qu'Alakazam » : devant une voyelle, on élide. */
+const que = (name: string) => (/^[aeiouyàâéèêëîïôûü]/i.test(name) ? `qu’${name}` : `que ${name}`);
+
 /** Les onglets des formes, et la petite phrase qui explique ce qui change. */
 export function FormTabs({ groups, active, onChange }: Props) {
   const base = groups[0].members[0];
@@ -22,10 +25,15 @@ export function FormTabs({ groups, active, onChange }: Props) {
     if (lost.length && gained.length) notes.push(`Les types changent : ${names(lost)} devient ${names(gained)}.`);
     else if (gained.length) notes.push(`Gagne le type ${names(gained)}.`);
     else if (lost.length) notes.push(`Perd le type ${names(lost)}.`);
+    else {
+      // Mêmes types (Méga-Alakazam reste Psy) : on le dit clairement, sinon on se demande ce qui change.
+      const same = group.types.length > 1 ? "Mêmes types" : "Même type";
+      notes.push(`${same} ${que(base.fr)} : les faiblesses ne changent pas, seules les stats changent.`);
+    }
   }
   const others = group.members.slice(1).map((p) => p.fr);
   if (others.length) {
-    notes.push(`Comprend aussi ${others.join(", ")}, ${others.length > 1 ? "qui gardent" : "qui garde"} les mêmes types.`);
+    notes.push(`Comprend aussi ${others.join(", ")}, ${others.length > 1 ? "identiques" : "identique"} en combat (mêmes types et mêmes stats).`);
   }
 
   // Au clavier, comme de vrais onglets : les flèches ← → passent à l'onglet voisin (et Début/Fin aux extrémités).
@@ -45,19 +53,21 @@ export function FormTabs({ groups, active, onChange }: Props) {
 
   return (
     <section className="forms" aria-label="Formes">
-      <div className="forms-tabs" role="tablist" aria-label="Formes" onKeyDown={onKeyDown}>
-        {groups.map((g, i) => (
-          <button
-            key={g.members[0].id}
-            role="tab"
-            aria-selected={i === active}
-            tabIndex={i === active ? 0 : -1} // Tab entre dans la liste sur l'onglet actif, les flèches font le reste
-            onClick={() => onChange(i)}
-          >
-            {i === 0 ? base.fr : shortLabel(g.members[0], base)}
-          </button>
-        ))}
-      </div>
+      {groups.length > 1 && (
+        <div className="forms-tabs" role="tablist" aria-label="Formes" onKeyDown={onKeyDown}>
+          {groups.map((g, i) => (
+            <button
+              key={g.members[0].id}
+              role="tab"
+              aria-selected={i === active}
+              tabIndex={i === active ? 0 : -1} // Tab entre dans la liste sur l'onglet actif, les flèches font le reste
+              onClick={() => onChange(i)}
+            >
+              {i === 0 ? base.fr : shortLabel(g.members[0], base)}
+            </button>
+          ))}
+        </div>
+      )}
       {notes.length > 0 && <p className="forms-note">{notes.join(" ")}</p>}
     </section>
   );

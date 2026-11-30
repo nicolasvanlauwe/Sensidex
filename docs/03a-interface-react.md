@@ -205,6 +205,8 @@ onPointerDown={(e) => e.preventDefault()}  // « n'enlève pas le focus du champ
 
 C'est la règle décidée en phase 2 : **un onglet par combinaison de types**.
 
+> ℹ️ **Mise à jour (phase 6) :** depuis l'arrivée des stats, la règle est devenue « un onglet par combinaison de types **et de stats** ». Méga-Alakazam garde le type Psy, mais ses stats changent : il a maintenant son propre onglet. Voir [06](06-statistiques.md). Les exemples ci-dessous décrivent l'ancienne règle, mais le principe de la « clé » est le même.
+
 ### `formGroups(dex)` (ligne 29)
 
 ```ts
@@ -236,9 +238,9 @@ Le nom complet est trop long pour un onglet. On retire le nom de l'espèce :
 
 `typeChange` compare avec la forme de base : `{ lost: ["flying"], gained: ["dragon"] }`. `FormTabs` en fait une phrase : « Les types changent : Vol devient Dragon. »
 
-### Le cas « Méga-Dracaufeu Y »
+### Le cas « Méga-Dracaufeu Y » (ancienne règle)
 
-Si on cherche Méga-Dracaufeu Y, `groupIndexOf` trouve qu'il est dans le 1er groupe. La fiche affiche donc l'onglet Dracaufeu, avec la note « Comprend aussi Méga-Dracaufeu Y, qui garde les mêmes types ».
+Avec la règle des types seuls, chercher Méga-Dracaufeu Y affichait l'onglet Dracaufeu, avec la note « Comprend aussi Méga-Dracaufeu Y, qui garde les mêmes types ». Depuis la phase 6, Méga-Dracaufeu Y a son propre onglet, et la note dit « Mêmes types que Dracaufeu : les faiblesses ne changent pas, seules les stats changent ».
 
 Tout ça est vérifié par 8 nouveaux tests dans `src/lib/__tests__/forms.test.ts`.
 

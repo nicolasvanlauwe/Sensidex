@@ -52,9 +52,6 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Erreur 404** | La réponse d'un serveur quand l'adresse demandée n'existe pas. |
 | **Talent** | Une capacité spéciale d'un Pokémon. Certains changent les dégâts reçus (Lévitation : immunisé au Sol). |
 | **Stat de base** | La valeur de départ d'une statistique, la même pour tous les Pokémon d'une espèce (Dracaufeu : 109 en Atq. Spé.). |
-| **IV** | Les « gènes » d'un Pokémon : de 0 à 31 par stat, tirés au hasard. |
-| **EV** | Les points d'entraînement : jusqu'à 252 dans une stat (510 au total). |
-| **Nature** | Le caractère du Pokémon (Modeste, Timide…) : +10 % sur une stat, −10 % sur une autre. |
 | **Talent caché** | Un talent plus rare, obtenu dans des conditions spéciales. |
 | **Slug** | Un identifiant lisible, sans espace ni accent : `mega-dracaufeu-x`. Pratique dans les adresses web. |
 | **Adresse (URL)** | Ce qu'on tape dans la barre du navigateur : `https://site.fr/dracaufeu`. |
@@ -111,7 +108,6 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **`aria-label`** | Un nom lu par les lecteurs d'écran, pour un bouton sans texte visible (le soleil/lune). |
 | **`tabIndex`** | Règle le passage avec la touche Tab : `-1` = sauté, `0` = dans l'ordre normal. |
 | **`useRef`** | Une mémoire qui ne redessine pas le composant quand elle change (`ref.current`). Pratique pour une info qui ne sert que dans les événements. |
-| **`visually-hidden`** | Notre classe CSS pour un texte invisible à l'écran mais lu par les lecteurs d'écran. |
 | **Accessibilité** | Rendre le site utilisable par tout le monde, y compris avec un lecteur d'écran ou au clavier. |
 
 ## Syntaxe TypeScript / JavaScript rencontrée
@@ -145,6 +141,5 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `JSON.stringify(x)` / `JSON.parse(texte)` | Transforme une valeur en texte JSON, et l'inverse. |
 | `it.each(liste)("%s …", (x) => …)` | Fabrique un test pour **chaque** élément de la liste (`%s` est remplacé par l'élément). |
 | `<table>`, `<tr>`, `<th>`, `<td>` | Un **tableau** HTML : une ligne (`tr`), une case de titre (`th`), une case de données (`td`). |
-| `Math.floor(x)` | Arrondit **vers le bas** : `Math.floor(149.6)` = 149. |
 | `liste.join()` | Colle les éléments en un texte : `[78, 84].join()` = `"78,84"`. |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |

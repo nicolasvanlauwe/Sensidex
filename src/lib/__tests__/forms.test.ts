@@ -4,16 +4,22 @@ import { findBySlug } from "../pokemon";
 
 const slugs = (dex: number) => formGroups(dex).map((g) => g.members.map((p) => p.slug));
 
-describe("regroupement des formes par types", () => {
+describe("regroupement des formes (mêmes types et mêmes stats)", () => {
   it("Pikachu n'a qu'un seul onglet", () => {
     expect(formGroups(25)).toHaveLength(1);
   });
 
-  it("Dracaufeu : Méga Y rejoint la forme de base, Méga X a son propre onglet", () => {
-    expect(slugs(6)).toEqual([
-      ["charizard", "charizard-mega-y"],
-      ["charizard-mega-x"],
-    ]);
+  it("Dracaufeu : chaque Méga a son onglet (Méga Y garde les types, mais pas les stats)", () => {
+    expect(slugs(6)).toEqual([["charizard"], ["charizard-mega-x"], ["charizard-mega-y"]]);
+  });
+
+  it("Alakazam : Méga-Alakazam a son onglet, même s'il reste de type Psy", () => {
+    expect(slugs(65)).toEqual([["alakazam"], ["alakazam-mega"]]);
+  });
+
+  it("des formes identiques en combat (mêmes types, mêmes stats) restent ensemble", () => {
+    expect(slugs(647)).toEqual([["keldeo-ordinary", "keldeo-resolute"]]);
+    expect(slugs(877)).toEqual([["morpeko-full-belly", "morpeko-hangry"]]);
   });
 
   it("Motisma : 6 combinaisons de types, donc 6 onglets", () => {
@@ -28,8 +34,9 @@ describe("regroupement des formes par types", () => {
 
   it("retrouve l'onglet d'une forme", () => {
     const groups = formGroups(6);
-    expect(groupIndexOf(groups, findBySlug("charizard-mega-y")!)).toBe(0);
+    expect(groupIndexOf(groups, findBySlug("charizard")!)).toBe(0);
     expect(groupIndexOf(groups, findBySlug("charizard-mega-x")!)).toBe(1);
+    expect(groupIndexOf(groups, findBySlug("charizard-mega-y")!)).toBe(2);
   });
 });
 
@@ -57,9 +64,9 @@ describe("changement de types", () => {
 });
 
 describe("forme qui représente l'onglet", () => {
-  it("Méga-Dracaufeu Y est représenté par Dracaufeu, Méga-Dracaufeu X par lui-même", () => {
-    expect(tabLeader(findBySlug("charizard-mega-y")!).slug).toBe("charizard");
-    expect(tabLeader(findBySlug("charizard-mega-x")!).slug).toBe("charizard-mega-x");
+  it("une forme regroupée est représentée par la 1re de son onglet, les autres par elles-mêmes", () => {
+    expect(tabLeader(findBySlug("keldeo-resolute")!).slug).toBe("keldeo-ordinary");
+    expect(tabLeader(findBySlug("charizard-mega-y")!).slug).toBe("charizard-mega-y");
     expect(tabLeader(findBySlug("pikachu")!).slug).toBe("pikachu");
   });
 });

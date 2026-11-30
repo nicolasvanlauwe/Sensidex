@@ -142,7 +142,7 @@ Les 6 boutons (Dracaufeu, Pikachu…) ont été retirés de `App.tsx`, avec leur
 
 - **Les talents qui dépendent d'autre chose que le type** ne sont pas gérés : Pare-Balles (attaques « balle »), Anti-Bruit (attaques sonores), Boule de Poils (contact ×½)…
 - **La météo et les objets** (Ballon, baies…) non plus.
-- Pour une forme regroupée dans un onglet (comme Méga-Dracaufeu Y avec Dracaufeu), ce sont les talents de la **1re forme** de l'onglet qui s'affichent.
+- Pour des formes regroupées dans un onglet (comme Keldeo Normal et Keldeo Décidé), ce sont les talents de la **1re forme** de l'onglet qui s'affichent. Depuis la phase 6, seules les formes identiques en combat sont regroupées, donc ça ne change rien en pratique.
 
 ---
 

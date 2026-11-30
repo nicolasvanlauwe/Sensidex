@@ -30,13 +30,14 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
         </div>
       </section>
 
-      {groups.length > 1 && (
+      {/* Les onglets, ou au moins la phrase « Comprend aussi… » quand des formes sont regroupées (Keldeo) */}
+      {(groups.length > 1 || groups[active].members.length > 1) && (
         <FormTabs groups={groups} active={active} onChange={(i) => onChangeForm(groups[i].members[0])} />
       )}
 
       <Showcase key={shown.id} pokemon={shown} groups={groups} groupIndex={active} />
 
-      <StatsPanel key={`stats-${shown.id}`} members={groups[active].members} />
+      <StatsPanel pokemon={shown} />
     </>
   );
 }

@@ -154,9 +154,11 @@ useEffect(() => {
 
 Il se relance à chaque changement de Pokémon, grâce à la dépendance `[pokemon]`.
 
-### Le cas de Méga-Dracaufeu Y
+### Les formes regroupées
 
-Méga-Dracaufeu Y a les mêmes types que Dracaufeu, donc il est dans le même onglet (phase 3a). Si quelqu'un ouvre `/mega-dracaufeu-y`, on corrige l'adresse en `/dracaufeu`. Pour ça, la nouvelle fonction `tabLeader` (dans `forms.ts`) renvoie la forme qui représente l'onglet. Résultat : **une seule adresse par onglet**.
+Keldeo Décidé est identique en combat à Keldeo Normal, donc il est dans le même onglet. Si quelqu'un ouvre `/keldeo-decide`, on corrige l'adresse en `/keldeo-normal`. Pour ça, la nouvelle fonction `tabLeader` (dans `forms.ts`) renvoie la forme qui représente l'onglet. Résultat : **une seule adresse par onglet**.
+
+> ℹ️ À l'écriture de cette phase, c'était Méga-Dracaufeu Y qui était regroupé avec Dracaufeu (mêmes types). Depuis la phase 6, il a son propre onglet et sa propre adresse, car ses stats sont différentes.
 
 ---
 
@@ -178,7 +180,7 @@ Le hook lui-même n'est pas testé automatiquement : je l'ai vérifié dans un v
 Lance `npm run dev`, puis tape directement dans la barre d'adresse :
 
 1. `localhost:5173/pikachu`
-2. `localhost:5173/MEGA-DRACAUFEU-Y`
+2. `localhost:5173/KELDEO-DECIDE`
 3. `localhost:5173/bulbasaur`
 4. `localhost:5173/pikachouille`
 
@@ -188,7 +190,7 @@ Que devient l'adresse à chaque fois, et pourquoi ?
 <summary>Réponse</summary>
 
 1. Elle reste `/pikachu`.
-2. Elle devient `/dracaufeu` : les majuscules sont tolérées, et Méga-Dracaufeu Y est dans l'onglet de Dracaufeu.
+2. Elle devient `/keldeo-normal` : les majuscules sont tolérées, et Keldeo Décidé est dans l'onglet de Keldeo Normal.
 3. Elle devient `/bulbizarre` : le nom anglais est reconnu, puis remplacé par l'adresse française.
 4. Elle devient `/` : aucun Pokémon ne s'appelle comme ça, on retourne à l'accueil.
 </details>
