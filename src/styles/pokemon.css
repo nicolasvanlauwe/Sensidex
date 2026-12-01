@@ -96,12 +96,18 @@
   border-radius: 999px;
   background: none;
   cursor: pointer;
-  opacity: 0.45; /* les types non choisis sont estompés */
+  opacity: 0.4; /* les types non choisis sont estompés */
   transition: opacity 0.15s;
 }
 .held-type-btn:hover,
 .held-type-btn[aria-pressed="true"] { opacity: 1; }
-.held-type-btn[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+.held-type-btn .chip { transition: box-shadow 0.2s; }
+/* Le type choisi : un anneau et un halo dans sa propre couleur (--c, posée par TypeChip) */
+.held-type-btn[aria-pressed="true"] .chip {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent),
+    0 4px 14px -4px var(--c);
+}
 .held-type-btn:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
 
 /* --- Illustration (quand aucune carte n'est disponible) --- */
