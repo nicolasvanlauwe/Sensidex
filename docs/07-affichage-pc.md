@@ -163,7 +163,40 @@ Ce paragraphe existe toujours, mais `pokemon.css` le cache sur téléphone (`dis
 
 ---
 
-## 7. Comment tester
+## 7. Bonus : des lignes aux couleurs du Pokémon (téléphone et PC)
+
+Dans le panneau « Dégâts subis », la pastille ×4 était calée sur le petit titre (« Très vulnérable »), pas sur les types : elle avait l'air de flotter en haut. Deux changements dans `pokemon.css` :
+
+**1. La pastille est centrée en hauteur.**
+
+```css
+.row { align-items: center; }   /* avant : start (en haut) */
+```
+
+Chaque ligne est une petite grille (pastille | titre + types). `align-items: center` centre la pastille par rapport au bloc titre + types.
+
+**2. Une ligne fine entre deux groupes.**
+
+```css
+.row + .row::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--glow) 30%, var(--glow-2) 70%, transparent);
+  opacity: 0.45;
+}
+```
+
+- `.row + .row` : « une ligne qui suit une autre ligne ». La première n'a donc pas de trait au-dessus d'elle.
+- `::before` : un pseudo-élément, une couche décorative sans HTML en plus.
+- `left: 10%; right: 10%` : le trait ne va pas d'un bord à l'autre.
+- Le dégradé part de transparent, passe par la couleur du 1er type (`--glow`) puis du 2e (`--glow-2`), et redevient transparent : le trait s'efface vers les bords. Ces deux variables sont celles du halo de fond, réglées dans `App.tsx`. Pour Carchacrok, le trait va du bleu (Dragon) à l'orange (Sol).
+
+---
+
+## 8. Comment tester
 
 1. `npm run dev`, puis ouvre le site dans le navigateur.
 2. Rétrécis la fenêtre doucement : à 900 px, tout repasse sur une colonne.
@@ -193,7 +226,17 @@ Remplace `900px` par `1100px` en haut de `wide.css`. Rétrécis la fenêtre : o�
 Les deux colonnes n'apparaissent plus qu'à partir de 1 100 px. Entre 720 et 1 100 px, tu retrouves la colonne de 460 px. Remets `900px`.
 </details>
 
-**Exercice 3 : la carte à droite (moyen)**
+**Exercice 3 : un trait plus visible (facile)**
+
+Dans `pokemon.css`, passe l'`opacity` de `.row + .row::before` de `0.45` à `0.9`, et `left` / `right` de `10%` à `0`. Tu préfères ?
+
+<details>
+<summary>Réponse</summary>
+
+Le trait devient franc et va d'un bord à l'autre. C'est une question de goût : remets les valeurs qui te plaisent le plus.
+</details>
+
+**Exercice 4 : la carte à droite (moyen)**
 
 Fais passer la carte à droite et le reste à gauche. Indice : il faut changer `grid-template-columns` et les deux `grid-column`.
 
