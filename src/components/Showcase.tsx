@@ -52,6 +52,8 @@ export function Showcase({ pokemon, groups, groupIndex }: Props) {
           <FallbackImg srcs={artworkUrls(pokemon)} alt={`Illustration de ${pokemon.fr}`}
             className="artwork" width={475} height={475} />
         )}
+        {/* Le nom de la carte sous la carte : seulement sur PC (sur téléphone, il est en haut du panneau) */}
+        {card && <p className="card-caption">{card.name}</p>}
       </div>
 
       <WeaknessPanel

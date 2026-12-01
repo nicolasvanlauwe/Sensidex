@@ -25,6 +25,7 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 4c | Petits détails (bouton clair/sombre, icônes, accessibilité) | ✅ Fait, voir [docs/04c-details.md](docs/04c-details.md) |
 | 5 | Mise en ligne (Vercel, à chaque `git push`) | ✅ Fait, voir [docs/05-mise-en-ligne.md](docs/05-mise-en-ligne.md) |
 | 6 | Les statistiques de base, un onglet par forme | ✅ Fait, voir [docs/06-statistiques.md](docs/06-statistiques.md) |
+| 7 | L'affichage sur PC (deux colonnes) | ✅ Fait, voir [docs/07-affichage-pc.md](docs/07-affichage-pc.md) |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
 

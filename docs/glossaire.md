@@ -81,6 +81,10 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | **Pseudo-élément** | `::before` / `::after` : un élément « fantôme » créé par le CSS, utile pour ajouter une couche décorative. |
 | **WebP / JPEG** | Deux formats d'image. WebP est plus léger, mais les vieux appareils ne savent pas l'afficher. |
 | **Mobile d'abord** | On conçoit d'abord pour le téléphone, puis on adapte pour les grands écrans. |
+| **Point de rupture** | La largeur d'écran où la mise en page change (ici 900 px : en dessous, une colonne ; au-dessus, deux). |
+| **Grille CSS** | `display: grid` : on découpe un bloc en colonnes et en lignes, et on dit dans quelle case va chaque élément. |
+| **`fr`** | Une « part » de l'espace qui reste dans une grille. `1fr` = « tout ce qui reste ». |
+| **`position: sticky`** | Un élément qui défile normalement, puis reste collé en haut de l'écran (comme la carte sur PC). |
 
 ## React
 

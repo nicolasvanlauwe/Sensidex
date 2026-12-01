@@ -1,5 +1,11 @@
 /* La fiche Pokémon : identité, pastilles de type, onglets, illustration, panneau des faiblesses. */
 
+/* --- La fiche entière : une colonne, avec le même espacement que la page --- */
+.pokemon { display: flex; flex-direction: column; gap: inherit; }
+
+/* Le nom de la carte sous la carte : caché sur téléphone, wide.css l'affiche sur PC */
+.card-caption { display: none; }
+
 /* --- Identité --- */
 .identity {
   display: flex;

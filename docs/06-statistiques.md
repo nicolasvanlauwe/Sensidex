@@ -167,4 +167,4 @@ L'onglet Méga disparaît d'Alakazam. Les tests « Alakazam : Méga-Alakazam a s
 
 ---
 
-⬅️ Précédent : [Phase 5, la mise en ligne](05-mise-en-ligne.md)
+⬅️ Précédent : [Phase 5, la mise en ligne](05-mise-en-ligne.md) · ➡️ Suite : [Phase 7, l'affichage sur PC](07-affichage-pc.md)

@@ -19,7 +19,8 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
   const shown = groups[active].members[0];
 
   return (
-    <>
+    // Une colonne sur téléphone ; sur PC, deux colonnes (carte à gauche, le reste à droite) : voir wide.css
+    <div className="pokemon">
       <section className="identity">
         <div>
           <span className="dex">{dexLabel(shown.dex)}</span>
@@ -38,6 +39,6 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
       <Showcase key={shown.id} pokemon={shown} groups={groups} groupIndex={active} />
 
       <StatsPanel pokemon={shown} />
-    </>
+    </div>
   );
 }

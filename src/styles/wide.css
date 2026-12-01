@@ -1,0 +1,82 @@
+/*
+  L'affichage sur grand écran (PC, tablette à l'horizontale), à partir de 900 px de large.
+  Le site est pensé d'abord pour le téléphone : ce fichier ne fait que réarranger ce qui existe déjà.
+  Il est importé en dernier dans main.tsx, donc ses règles passent devant celles des autres fichiers.
+*/
+@media (min-width: 900px) {
+  /* La carte est plus grande : elle a toute une colonne pour elle */
+  :root { --card-w: 340px; }
+
+  /* La page s'élargit (460 px sur téléphone) */
+  .page {
+    max-width: 1000px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  /* --- En-tête : la recherche au milieu, pas plus large que 520 px --- */
+  .search {
+    max-width: 520px;
+    margin-inline: auto; /* les marges « auto » centrent la recherche entre le logo et le bouton */
+    position: relative;  /* les suggestions se placent sous le champ, pas sous tout l'en-tête */
+  }
+
+  /* --- Accueil : un bloc centré, sinon les lignes seraient trop longues à lire --- */
+  .welcome {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+    align-items: center;
+  }
+  .welcome h1 { font-size: 3rem; }
+  .welcome p { max-width: 44ch; }
+  .recents { width: 100%; }
+  .recents-list { justify-content: center; }
+
+  /* --- La fiche Pokémon : deux colonnes ---
+     Colonne 1 : la carte. Colonne 2 : identité, onglets, faiblesses, stats (dans l'ordre du code).
+     Les lignes : 4 « auto » (une par bloc de droite) + une dernière « 1fr » qui absorbe le reste,
+     pour que la grande carte n'étire pas les lignes et ne crée pas de trous entre les blocs. */
+  .pokemon {
+    display: grid;
+    grid-template-columns: var(--card-w) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 56px;
+    row-gap: 0;          /* les espaces viennent des marges ci-dessous (pas de trou si un bloc manque) */
+    align-items: start;
+    padding-top: 8px;
+  }
+  .pokemon > * {
+    grid-column: 2;
+    margin-bottom: 20px;
+  }
+
+  /* La carte : dans la colonne 1, sur toute la hauteur, et elle reste à l'écran quand on fait défiler */
+  .pokemon > .stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 24px;
+    margin: 0;
+  }
+  .card-frame,
+  .card-placeholder { margin: 0; }
+  .artwork { width: var(--card-w); }
+
+  .card-caption {
+    display: block;
+    margin: 16px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Le panneau ne chevauche plus la carte : elle est à côté, pas au-dessus */
+  .panel.over-card,
+  .panel.over-art { margin-top: 0; }
+  .card-info { display: none; } /* nom de la carte (déjà sous la carte) + bouton « baisser le panneau » */
+
+  .identity h1 { font-size: 3rem; }
+}

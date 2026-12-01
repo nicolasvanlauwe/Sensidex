@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/search.css";
 import "./styles/pokemon.css";
 import "./styles/cards.css";
+import "./styles/wide.css"; // en dernier : ses règles pour PC passent devant celles des autres fichiers
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(
