@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { shortLabel, typeChange, type FormGroup } from "../lib/forms";
 import { TYPE_INFO, type TypeId } from "../lib/types";
+import { ABILITIES, alwaysActive } from "../lib/abilities";
 
 interface Props {
   groups: FormGroup[];
@@ -22,14 +23,20 @@ export function FormTabs({ groups, active, onChange }: Props) {
   const notes: string[] = [];
   if (active > 0) {
     const { lost, gained } = typeChange(groups[0].types, group.types);
+    const same = group.types.length > 1 ? "Mêmes types" : "Même type";
+    // Un nouveau talent toujours actif (Méga-Rayquaza, Primo-Kyogre…) change aussi les faiblesses.
+    const ability = alwaysActive(group.members[0].abilities);
+    const newAbility = ability && ability.id !== alwaysActive(base.abilities)?.id ? ABILITIES[ability.id].fr : null;
+
     if (lost.length && gained.length) notes.push(`Les types changent : ${names(lost)} devient ${names(gained)}.`);
     else if (gained.length) notes.push(`Gagne le type ${names(gained)}.`);
     else if (lost.length) notes.push(`Perd le type ${names(lost)}.`);
-    else {
-      // Mêmes types (Méga-Alakazam reste Psy) : on le dit clairement, sinon on se demande ce qui change.
-      const same = group.types.length > 1 ? "Mêmes types" : "Même type";
-      notes.push(`${same} ${que(base.fr)} : les faiblesses ne changent pas, seules les stats changent.`);
-    }
+    else if (newAbility) notes.push(`${same} ${que(base.fr)}, mais son talent ${newAbility} change ses faiblesses.`);
+    // Mêmes types (Méga-Alakazam reste Psy) : on le dit clairement, sinon on se demande ce qui change.
+    else notes.push(`${same} ${que(base.fr)} : les faiblesses ne changent pas, seules les stats changent.`);
+
+    // Le type change ET un talent arrive (Primo-Groudon) : on le précise après.
+    if (newAbility && (lost.length || gained.length)) notes.push(`Son talent ${newAbility} change aussi ses faiblesses.`);
   }
   const others = group.members.slice(1).map((p) => p.fr);
   if (others.length) {

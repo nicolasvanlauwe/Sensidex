@@ -7,7 +7,8 @@ import { TYPES, effectiveness, type TypeId } from "./types";
 export type AbilityId =
   | "levitate" | "water-absorb" | "storm-drain" | "dry-skin" | "volt-absorb" | "lightning-rod" | "motor-drive"
   | "flash-fire" | "well-baked-body" | "sap-sipper" | "earth-eater" | "wonder-guard" | "thick-fat" | "heatproof"
-  | "water-bubble" | "purifying-salt" | "fluffy" | "filter" | "solid-rock" | "prism-armor";
+  | "water-bubble" | "purifying-salt" | "fluffy" | "filter" | "solid-rock" | "prism-armor"
+  | "primordial-sea" | "desolate-land" | "delta-stream" | "tera-shell";
 
 /** Le talent tel qu'il est rangé dans pokemon.json. */
 export interface PokemonAbility {
@@ -18,8 +19,13 @@ export interface PokemonAbility {
 
 interface AbilityInfo {
   fr: string;
-  /** Reçoit le type de l'attaque et le multiplicateur normal, renvoie le multiplicateur avec le talent. */
-  apply: (type: TypeId, m: number) => number;
+  /**
+   * Reçoit le type de l'attaque, le multiplicateur normal et les types du Pokémon qui défend,
+   * et renvoie le multiplicateur avec le talent.
+   */
+  apply: (type: TypeId, m: number, defTypes: readonly TypeId[]) => number;
+  /** Si le talent ne marche que dans certains cas : jamais appliqué d'office au tableau, même si c'est le seul. */
+  condition?: string;
 }
 
 /** Un talent qui multiplie les dégâts de certains types : { ground: 0 } = immunisé au Sol. */
@@ -50,7 +56,29 @@ export const ABILITIES: Record<AbilityId, AbilityInfo> = {
   "filter":          { fr: "Filtre",           apply: softenSuperEffective },
   "solid-rock":      { fr: "Solide Roc",       apply: softenSuperEffective },
   "prism-armor":     { fr: "Prisme-Armure",    apply: softenSuperEffective },
+  // Mer Primaire (Primo-Kyogre) : il pleut si fort que les attaques Feu échouent.
+  "primordial-sea":  { fr: "Mer Primaire",     apply: factors({ fire: 0 }) },
+  // Terre Finale (Primo-Groudon) : le soleil est si fort que les attaques Eau s'évaporent.
+  "desolate-land":   { fr: "Terre Finale",     apply: factors({ water: 0 }) },
+  // Courant Delta (Méga-Rayquaza) : le vent annule les faiblesses du type Vol, et seulement celles-là.
+  "delta-stream":    {
+    fr: "Courant Delta",
+    apply: (type, m, defTypes) => {
+      const onFlying = effectiveness(type, "flying");
+      return defTypes.includes("flying") && onFlying > 1 ? m / onFlying : m;
+    },
+  },
+  // Carapace Téra (Terapagos) : PV au max, tout lui fait ×½ (sauf ce qui ne le touche pas du tout).
+  "tera-shell":      { fr: "Carapace Téra",    apply: (_type, m) => (m === 0 ? 0 : 0.5), condition: "si ses PV sont au max" },
 };
+
+/**
+ * Le talent toujours actif d'un Pokémon : son seul talent possible,
+ * sauf s'il ne marche que dans certains cas (Carapace Téra). Sinon undefined.
+ */
+export function alwaysActive(abilities: readonly PokemonAbility[] = []): PokemonAbility | undefined {
+  return abilities.find((a) => a.only && !ABILITIES[a.id].condition);
+}
 
 export type DefenseMap = Record<TypeId, number>;
 
@@ -59,7 +87,7 @@ export function defenseMap(defTypes: readonly TypeId[], ability?: AbilityId): De
   const map = {} as DefenseMap;
   for (const atk of TYPES) {
     const m = defTypes.reduce((acc, def) => acc * effectiveness(atk, def), 1);
-    map[atk] = ability ? ABILITIES[ability].apply(atk, m) : m;
+    map[atk] = ability ? ABILITIES[ability].apply(atk, m, defTypes) : m;
   }
   return map;
 }

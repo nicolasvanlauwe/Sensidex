@@ -87,6 +87,23 @@
 .forms-tabs button:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
 .forms-note { margin: 0; padding-inline: 6px; font-size: 0.8rem; color: var(--muted); }
 
+/* --- Arceus, Silvallié : choisir le type de l'objet tenu --- */
+.held-type { display: flex; flex-direction: column; gap: 8px; margin-top: -4px; }
+.held-type-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.held-type-btn {
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.45; /* les types non choisis sont estompés */
+  transition: opacity 0.15s;
+}
+.held-type-btn:hover,
+.held-type-btn[aria-pressed="true"] { opacity: 1; }
+.held-type-btn[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+.held-type-btn:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
 /* --- Illustration (quand aucune carte n'est disponible) --- */
 .stage {
   display: grid;

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { formatMultiplier, type TypeId } from "../lib/types";
-import { ABILITIES, abilityChanges, defenseMap, groupByMultiplier, type PokemonAbility } from "../lib/abilities";
+import { ABILITIES, abilityChanges, alwaysActive, defenseMap, groupByMultiplier, type PokemonAbility } from "../lib/abilities";
 import { cssVars } from "../lib/css";
 import { TypeChip } from "./TypeChip";
 
@@ -24,10 +24,11 @@ interface Props {
 
 /** Le panneau des faiblesses : calculées d'après les types, et les talents qui les changent. */
 export function WeaknessPanel({ types, abilities = [], header, className }: Props) {
-  // Un talent unique est toujours actif : on l'applique directement au tableau.
-  const always = abilities.find((a) => a.only);
+  // Un talent unique est toujours actif : on l'applique directement au tableau
+  // (sauf s'il ne marche que dans certains cas, comme Carapace Téra).
+  const always = alwaysActive(abilities);
   // Les autres sont seulement possibles : on les montre à part, dans « Selon le talent ».
-  const maybe = abilities.filter((a) => !a.only);
+  const maybe = abilities.filter((a) => a !== always);
 
   const groups = groupByMultiplier(defenseMap(types, always?.id));
   const neutral = groups.find((g) => g.m === 1)?.types ?? [];
@@ -68,6 +69,7 @@ export function WeaknessPanel({ types, abilities = [], header, className }: Prop
               <div className="ability-name">
                 {ABILITIES[a.id].fr}
                 {a.hidden && <small>talent caché</small>}
+                {ABILITIES[a.id].condition && <small>{ABILITIES[a.id].condition}</small>}
               </div>
               <div className="ability-changes">
                 {abilityChanges(types, a.id).map((c) => (

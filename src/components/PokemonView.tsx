@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { dexLabel, type Pokemon } from "../lib/pokemon";
+import { TYPE_INFO, type TypeId } from "../lib/types";
+import { typeItem } from "../lib/heldItem";
+import { cssVars } from "../lib/css";
 import { formGroups, groupIndexOf } from "../lib/forms";
 import { FormTabs } from "./FormTabs";
+import { HeldTypePicker } from "./HeldTypePicker";
 import { Showcase } from "./Showcase";
 import { StatsPanel } from "./StatsPanel";
 import { TypeChip } from "./TypeChip";
@@ -16,11 +21,21 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
   const groups = formGroups(pokemon.dex);
   const active = groupIndexOf(groups, pokemon);
   // On affiche toujours la 1re forme de l'onglet (ex : « Méga-Dracaufeu Y » → onglet « Dracaufeu »).
-  const shown = groups[active].members[0];
+  const base = groups[active].members[0];
+
+  // Arceus, Silvallié : le type choisi avec le sélecteur. On retient aussi le n° du Pokémon,
+  // pour revenir à Normal quand on passe d'Arceus à Silvallié.
+  const itemInfo = typeItem(base.dex);
+  const [held, setHeld] = useState<{ dex: number; type: TypeId } | null>(null);
+  const heldType = itemInfo && held?.dex === base.dex ? held.type : null;
+  // Le Pokémon tel qu'on l'affiche : avec le nom simple (« Arceus ») et le type de l'objet choisi.
+  const shown = itemInfo ? { ...base, fr: itemInfo.name, types: heldType ? [heldType] : base.types } : base;
+  // Les lignes du panneau prennent la couleur du type choisi.
+  const glow = heldType ? cssVars({ "--glow": TYPE_INFO[heldType].color, "--glow-2": TYPE_INFO[heldType].color }) : undefined;
 
   return (
     // Une colonne sur téléphone ; sur PC, deux colonnes (carte à gauche, le reste à droite) : voir wide.css
-    <div className="pokemon">
+    <div className="pokemon" style={glow}>
       <section className="identity">
         <div>
           <span className="dex">{dexLabel(shown.dex)}</span>
@@ -30,6 +45,10 @@ export function PokemonView({ pokemon, onChangeForm }: Props) {
           {shown.types.map((t) => <TypeChip key={t} type={t} size="lg" />)}
         </div>
       </section>
+
+      {itemInfo && (
+        <HeldTypePicker item={itemInfo.item} value={shown.types[0]} onChange={(type) => setHeld({ dex: base.dex, type })} />
+      )}
 
       {/* Les onglets, ou au moins la phrase « Comprend aussi… » quand des formes sont regroupées (Keldeo) */}
       {(groups.length > 1 || groups[active].members.length > 1) && (

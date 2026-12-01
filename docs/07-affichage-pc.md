@@ -254,4 +254,4 @@ L'ordre dans le code React ne change pas : c'est la grille qui décide où chaqu
 
 ---
 
-⬅️ Précédent : [Phase 6, les statistiques](06-statistiques.md)
+⬅️ Précédent : [Phase 6, les statistiques](06-statistiques.md) · ➡️ Suite : [Phase 8, les cas particuliers](08-cas-particuliers.md)

@@ -18,6 +18,7 @@ const USEFUL_ABILITIES = new Set([
   "levitate", "water-absorb", "storm-drain", "dry-skin", "volt-absorb", "lightning-rod", "motor-drive",
   "flash-fire", "well-baked-body", "sap-sipper", "earth-eater", "wonder-guard", "thick-fat", "heatproof",
   "water-bubble", "purifying-salt", "fluffy", "filter", "solid-rock", "prism-armor",
+  "primordial-sea", "desolate-land", "delta-stream", "tera-shell",
 ]);
 
 // Formes purement cosmétiques ou redondantes (appliqué uniquement aux formes non par défaut).

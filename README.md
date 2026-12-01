@@ -26,6 +26,7 @@ Inspiré de [pkmn.help](https://www.pkmn.help). Pensé d'abord pour le **télép
 | 5 | Mise en ligne (Vercel, à chaque `git push`) | ✅ Fait, voir [docs/05-mise-en-ligne.md](docs/05-mise-en-ligne.md) |
 | 6 | Les statistiques de base, un onglet par forme | ✅ Fait, voir [docs/06-statistiques.md](docs/06-statistiques.md) |
 | 7 | L'affichage sur PC (deux colonnes) | ✅ Fait, voir [docs/07-affichage-pc.md](docs/07-affichage-pc.md) |
+| 8 | Les cas particuliers (Primo, Méga-Rayquaza, Arceus…) | ✅ Fait, voir [docs/08-cas-particuliers.md](docs/08-cas-particuliers.md) |
 
 Tu ne connais pas un mot ? Regarde le [glossaire](docs/glossaire.md).
 
