@@ -96,12 +96,17 @@
   border-radius: 999px;
   background: none;
   cursor: pointer;
-  opacity: 0.4; /* les types non choisis sont estompés */
-  transition: opacity 0.15s;
 }
-.held-type-btn:hover,
-.held-type-btn[aria-pressed="true"] { opacity: 1; }
-.held-type-btn .chip { transition: box-shadow 0.2s; }
+/*
+  L'estompage et le halo sont sur la pastille elle-même, et sans animation :
+  sur téléphone (surtout iPhone), animer l'estompage du bouton pendant que le halo de la pastille
+  déborde laissait des morceaux de halo sur l'ancien type (le téléphone ne redessinait pas cette zone).
+*/
+.held-type-btn .chip { opacity: 0.4; } /* les types non choisis sont estompés */
+.held-type-btn[aria-pressed="true"] .chip { opacity: 1; }
+@media (hover: hover) {
+  .held-type-btn:hover .chip { opacity: 1; } /* survol à la souris seulement : au doigt, il « collerait » */
+}
 /* Le type choisi : un anneau et un halo dans sa propre couleur (--c, posée par TypeChip) */
 .held-type-btn[aria-pressed="true"] .chip {
   box-shadow:
