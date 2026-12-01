@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache", "csv");
 const OUT = join(ROOT, "src", "data", "pokemon.json");
 const BASE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv";
-const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types", "pokemon_abilities", "abilities", "pokemon_stats"];
+const FILES = ["pokemon", "pokemon_types", "pokemon_species", "pokemon_species_names", "pokemon_forms", "pokemon_form_names", "types", "pokemon_abilities", "abilities", "pokemon_stats", "pokemon_evolution", "item_names", "move_names"];
 const LANG = { fr: "5", en: "9" };
 const refresh = process.argv.includes("--refresh");
 
@@ -70,7 +70,8 @@ async function load(name) {
 }
 
 await mkdir(CACHE, { recursive: true });
-const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types, pokemonAbilities, abilities, pokemonStats] =
+const [pokemon, pokemonTypes, species, speciesNames, forms, formNames, types, pokemonAbilities, abilities, pokemonStats,
+  evolutions, itemNames, moveNames] =
   await Promise.all(FILES.map(load));
 
 const typeById = Object.fromEntries(types.map((t) => [t.id, t.identifier]));
@@ -103,6 +104,108 @@ for (const r of pokemonStats) {
 const defaultFormByPokemon = {};
 for (const f of forms) if (f.is_default === "1") defaultFormByPokemon[f.pokemon_id] = f;
 
+// ---------- Évolutions ----------
+// Pour chaque espèce : de qui elle évolue (evoFrom) et comment, en quelques mots (evo : « Niv. 16 », « Pierre Feu »…).
+const frName = (rows, key) => Object.fromEntries(rows.filter((r) => r.local_language_id === LANG.fr).map((r) => [r[key], r.name]));
+const itemFr = frName(itemNames, "item_id");
+const moveFr = frName(moveNames, "move_id");
+const speciesFr = (id) => speciesName[id]?.fr ?? `#${id}`;
+const TYPE_FR = {
+  normal: "Normal", fire: "Feu", water: "Eau", electric: "Électrik", grass: "Plante", ice: "Glace", fighting: "Combat",
+  poison: "Poison", ground: "Sol", flying: "Vol", psychic: "Psy", bug: "Insecte", rock: "Roche", ghost: "Spectre",
+  dragon: "Dragon", dark: "Ténèbres", steel: "Acier", fairy: "Fée",
+};
+const typeFr = (id) => TYPE_FR[typeById[id]];
+const TIME_FR = { day: "Jour", night: "Nuit", dusk: "Crépuscule", evening: "Crépuscule", "full-moon": "Pleine lune" };
+const REGION_FR = { alola: "d'Alola", galar: "de Galar", hisui: "d'Hisui", paldea: "de Paldea" };
+
+const formById = Object.fromEntries(forms.map((f) => [f.id, f]));
+const pokemonById = Object.fromEntries(pokemon.map((p) => [p.id, p]));
+const speciesById = Object.fromEntries(species.map((s) => [s.id, s]));
+
+/** La forme « normale » d'une espèce (pas Raichu d'Alola, pas Lougaroc Nocturne). Vide = pas de forme précisée. */
+function isMainForm(formId) {
+  if (!formId) return true;
+  const f = formById[formId];
+  return f?.is_default === "1" && pokemonById[f.pokemon_id]?.is_default === "1";
+}
+
+/** Une ligne de pokemon_evolution.csv → « Niv. 16 », « Échange (tient Peau Métal) », « Bonheur, Nuit »… */
+function evoText(r) {
+  const parts = [];
+  // Les conditions qui peuvent s'ajouter (au niveau, à l'objet…), dans l'ordre où on les affiche.
+  const conditions = () => {
+    if (r.known_move_id) parts.push(`Connaît ${moveFr[r.known_move_id]}`);
+    if (r.known_move_type_id) parts.push(`Capacité ${typeFr(r.known_move_type_id)}`);
+    if (r.minimum_happiness) parts.push("Bonheur");
+    if (r.minimum_affection) parts.push("Affection");
+    if (r.minimum_beauty) parts.push("Beauté");
+    if (r.held_item_id) parts.push(`Tient ${itemFr[r.held_item_id]}`);
+    if (r.location_id || r.near_special_rock === "1") parts.push("Lieu spécial");
+    if (r.party_species_id) parts.push(`Avec ${speciesFr(r.party_species_id)}`);
+    if (r.party_type_id) parts.push(`Avec un Pokémon ${typeFr(r.party_type_id)}`);
+    if (r.relative_physical_stats) parts.push({ "1": "Atq > Déf", "-1": "Atq < Déf", "0": "Atq = Déf" }[r.relative_physical_stats]);
+    if (r.needs_overworld_rain === "1") parts.push("Sous la pluie");
+    if (r.turn_upside_down === "1") parts.push("Console à l'envers");
+    if (r.minimum_steps) parts.push(`${r.minimum_steps} pas`);
+    if (r.time_of_day) parts.push(TIME_FR[r.time_of_day] ?? r.time_of_day);
+    if (r.gender_id) parts.push(r.gender_id === "1" ? "♀" : "♂");
+  };
+  switch (r.evolution_trigger_id) {
+    case "1": case "10": // monter de niveau
+      if (r.minimum_level) parts.push(`Niv. ${r.minimum_level}`);
+      conditions();
+      if (!parts.length) parts.push("Gagner un niveau");
+      break;
+    case "2": // échange
+      parts.push("Échange"
+        + (r.held_item_id ? ` (tient ${itemFr[r.held_item_id]})` : "")
+        + (r.trade_species_id ? ` contre ${speciesFr(r.trade_species_id)}` : ""));
+      break;
+    case "3": parts.push(itemFr[r.trigger_item_id]); conditions(); break; // utiliser un objet (Pierre Feu…)
+    case "4": parts.push("Place libre dans l'équipe"); break; // Munja
+    case "5": parts.push("Tourner sur soi"); break; // Charmilly
+    case "6": parts.push("Tour des Ténèbres"); break;
+    case "7": parts.push("Tour des Eaux"); break;
+    case "8": parts.push("3 coups critiques"); break;
+    case "9": parts.push("Subir des dégâts"); break;
+    case "11": parts.push(`Style Rapide : ${moveFr[r.used_move_id || r.known_move_id]}`); break;
+    case "12": parts.push(`Style Puissant : ${moveFr[r.used_move_id || r.known_move_id]}`); break;
+    case "13": parts.push("Subir du recul"); break;
+    case "14": parts.push(`${moveFr[r.used_move_id]} ×${r.minimum_move_count}`); break;
+    case "15": parts.push("Vaincre 3 Scalproie"); break;
+    case "16": parts.push("999 pièces"); break;
+    case "17": parts.push("400 Bonbons Meltan"); break;
+    default: parts.push("Condition spéciale");
+  }
+  return parts.filter(Boolean).join(", ");
+}
+
+const evoRowsBySpecies = {};
+for (const r of evolutions) (evoRowsBySpecies[r.evolved_species_id] ??= []).push(r);
+
+/** Parmi toutes les façons d'évoluer (selon les jeux, les formes…), celle qu'on affiche. */
+function evolutionOf(speciesId) {
+  const rows = evoRowsBySpecies[speciesId] ?? [];
+  if (!rows.length) return undefined;
+  // 1. D'abord les formes normales (pas Raichu d'Alola, pas Lougaroc Nocturne).
+  let c = rows.filter((r) => !r.region_id && isMainForm(r.evolved_pokemon_form_id) && isMainForm(r.required_pokemon_form_id));
+  if (!c.length) c = rows; // l'évolution n'existe que pour une forme régionale (Berserkatt)
+  // 2. La méthode principale selon PokéAPI (is_default), puis celle du jeu le plus récent.
+  const main = c.filter((r) => r.is_default === "1");
+  if (main.length) c = main;
+  const r = { ...[...c].sort((a, b) => Number(b.version_group_id) - Number(a.version_group_id))[0] };
+  // 3. Mâles et femelles évoluent tous les deux (Mistigrix ♂ et ♀) : le sexe ne compte pas.
+  if (new Set(rows.map((x) => x.gender_id).filter(Boolean)).size > 1) r.gender_id = "";
+  let text = evoText(r);
+  // 4. Seule une forme régionale évolue (Miaouss de Galar → Berserkatt) : on le précise.
+  if (!isMainForm(r.required_pokemon_form_id)) {
+    const region = REGION_FR[formById[r.required_pokemon_form_id]?.form_identifier];
+    if (region) text += `, forme ${region}`;
+  }
+  return text;
+}
+
 const formNameById = {};
 for (const r of formNames) {
   for (const [lang, id] of Object.entries(LANG)) {
@@ -133,6 +236,14 @@ for (const p of pokemon) {
   entry.stats = statsByPokemon[p.id];
   if (!isDefault) entry.alt = 1;
   if (form?.is_mega === "1") entry.mega = 1;
+  // Évolution : seulement sur la forme principale de chaque espèce (inutile de la répéter sur chaque forme).
+  const from = speciesById[p.species_id]?.evolves_from_species_id;
+  if (isDefault && from) {
+    entry.evoFrom = Number(from);
+    entry.evo = evolutionOf(p.species_id);
+  }
+  // Le nom simple de l'espèce, quand le nom complet est plus long (« Lougaroc » pour « Lougaroc Forme Diurne »).
+  if (isDefault && sp.fr && entry.fr !== sp.fr) entry.frBase = sp.fr;
 
   // Talents utiles. « only » = c'est le seul talent possible de ce Pokémon (donc toujours actif).
   const all = abilitiesByPokemon[p.id] ?? [];

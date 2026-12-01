@@ -162,4 +162,4 @@ Non : `TYPE_ITEMS` sert aux Pokémon dont le **type** change. Les faiblesses de 
 
 ---
 
-⬅️ Précédent : [Phase 7, l'affichage sur PC](07-affichage-pc.md)
+⬅️ Précédent : [Phase 7, l'affichage sur PC](07-affichage-pc.md) · ➡️ Suite : [Phase 9, les évolutions](09-evolutions.md)

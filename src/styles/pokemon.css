@@ -307,3 +307,140 @@ details.neutral .row-chips { margin-top: 10px; }
 .stats-table tfoot th,
 .stats-table tfoot td { padding-top: 9px; border-top: 1px solid var(--line); }
 .stats-table tfoot th { color: var(--fg); font-weight: 700; }
+
+/* --- Évolutions --- */
+.evos { --arrow-w: 52px; } /* largeur d'une flèche (et de sa condition) */
+@media (min-width: 420px) {
+  .evos { --arrow-w: 84px; }
+}
+
+.evo-scroll {
+  overflow-x: auto;      /* famille trop large pour l'écran ? on fait défiler */
+  scrollbar-width: none;
+  margin-inline: -4px;
+  padding: 2px 4px;
+}
+.evo-scroll::-webkit-scrollbar { display: none; }
+
+/* Un Pokémon, puis ses évolutions à droite */
+.evo-branch {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.evo-scroll > .evo-branch { margin-inline: auto; } /* l'arbre est centré dans le panneau */
+
+/* Les évolutions d'un même Pokémon, les unes sous les autres */
+.evo-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* Beaucoup d'évolutions (Évoli) : une grille, chaque condition au-dessus de son Pokémon */
+.evo-children.is-many {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 12px 10px;
+}
+.is-many > .evo-step { flex-direction: column; gap: 2px; }
+.is-many > .evo-step > .evo-how {
+  min-height: 2.4em; /* la place de 2 lignes : les images restent alignées, même si une condition est longue */
+  max-width: 84px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.evo-step { display: flex; align-items: center; }
+
+/* La flèche : la condition au-dessus, un trait aux couleurs du Pokémon en dessous */
+.evo-arrow {
+  flex: none;
+  width: var(--arrow-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 4px;
+}
+.evo-how {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.evo-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--glow) 25%, transparent), var(--glow-2));
+}
+.evo-line::after { /* la pointe de la flèche */
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--glow-2);
+  border-right: 2px solid var(--glow-2);
+  border-radius: 1px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Un Pokémon de la famille : son icône et son nom, cliquables */
+.evo-mon {
+  flex: none;
+  min-width: 60px; /* au moins 60 px, plus si le nom est long (« Théffroyable ») */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+.evo-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.evo-name {
+  position: relative; /* repère pour le trait sous le nom du Pokémon affiché (::after, plus bas) */
+  padding-bottom: 7px; /* la place du trait, pour tous : les noms restent alignés */
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap; /* jamais coupé au milieu (« Chenipott-e ») : la vignette s'élargit */
+}
+@media (hover: hover) {
+  .evo-mon:not([aria-current]):hover .evo-icon { transform: translateY(-3px); }
+  .evo-mon:not([aria-current]):hover .evo-name { color: var(--fg); }
+}
+.evo-mon:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+/* Le Pokémon affiché : mis en avant, et pas cliquable (on y est déjà) */
+.evo-mon[aria-current] { cursor: default; }
+.evo-mon[aria-current] .evo-name { color: var(--fg); font-weight: 800; }
+/* Un petit trait sous son nom, aux couleurs du Pokémon (comme les séparateurs du panneau des faiblesses) */
+.evo-mon[aria-current] .evo-name::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--glow), var(--glow-2));
+}

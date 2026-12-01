@@ -19,6 +19,12 @@ export interface Pokemon {
   mega?: 1;
   /** Seulement les talents qui changent les dégâts selon le type (voir lib/abilities.ts). */
   abilities?: PokemonAbility[];
+  /** N° du Pokémon dont il évolue (seulement sur la forme principale de l'espèce). */
+  evoFrom?: number;
+  /** Comment il évolue, en quelques mots : « Niv. 16 », « Pierre Feu », « Échange »… */
+  evo?: string;
+  /** Le nom simple de l'espèce, quand le nom complet est plus long (« Lougaroc » pour « Lougaroc Forme Diurne »). */
+  frBase?: string;
 }
 
 export const POKEMON = raw as unknown as Pokemon[];

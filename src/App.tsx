@@ -41,7 +41,7 @@ export function App() {
         </header>
 
         {selected ? (
-          <PokemonView pokemon={selected} onChangeForm={(p) => go(p, { replace: true })} />
+          <PokemonView pokemon={selected} onChangeForm={(p) => go(p, { replace: true })} onSelect={select} />
         ) : (
           <section className="welcome">
             <h1>Qu'est-ce qui fait mal à ton Pokémon ?</h1>

@@ -36,12 +36,12 @@
 
   /* --- La fiche Pokémon : deux colonnes ---
      Colonne 1 : la carte. Colonne 2 : identité, onglets, faiblesses, stats (dans l'ordre du code).
-     Les lignes : 4 « auto » (une par bloc de droite) + une dernière « 1fr » qui absorbe le reste,
+     Les lignes : 5 « auto » (une par bloc de droite) + une dernière « 1fr » qui absorbe le reste,
      pour que la grande carte n'étire pas les lignes et ne crée pas de trous entre les blocs. */
   .pokemon {
     display: grid;
     grid-template-columns: var(--card-w) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: repeat(5, auto) 1fr;
     column-gap: 56px;
     row-gap: 0;          /* les espaces viennent des marges ci-dessous (pas de trou si un bloc manque) */
     align-items: start;
@@ -79,4 +79,9 @@
   .card-info { display: none; } /* nom de la carte (déjà sous la carte) + bouton « baisser le panneau » */
 
   .identity h1 { font-size: 3rem; }
+}
+
+/* Écran assez large : les évolutions d'Évoli tiennent sur 4 colonnes (2 lignes au lieu de 4) */
+@media (min-width: 1100px) {
+  .evo-children.is-many { grid-template-columns: repeat(4, auto); }
 }

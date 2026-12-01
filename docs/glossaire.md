@@ -147,3 +147,6 @@ Les mots techniques du projet, expliqués simplement. Il sera complété à chaq
 | `<table>`, `<tr>`, `<th>`, `<td>` | Un **tableau** HTML : une ligne (`tr`), une case de titre (`th`), une case de données (`td`). |
 | `liste.join()` | Colle les éléments en un texte : `[78, 84].join()` = `"78,84"`. |
 | `// texte` | Un **commentaire** : ignoré par l'ordinateur, il sert aux humains. |
+| `switch (x) { case "1": … break; }` | « Selon la valeur de `x` » : on saute au `case` qui correspond ; `break` sort du `switch`. |
+| **Fonction récursive** | Une fonction qui s'appelle elle-même, utile pour les arbres (une évolution a ses propres évolutions…). Il faut un cas où elle s'arrête. |
+| **Arbre** | Des données rangées comme un arbre généalogique : un départ, des « enfants », qui ont leurs propres enfants. |
